@@ -1,4 +1,3 @@
-### Inverter Wiki
 Welcome to the Inverter Wiki! This wiki is dedicated to solving any doubts that may arise during the development of your inverter project. The goal is to provide you with a comprehensive resource that covers not only the technical aspects of the project but also the theory behind motor control.
 
 ## Table of Contents
