@@ -1,5 +1,5 @@
 
-### Welcome to e-Tech Racing Formula Student Team - Inverter Wiki!
+# Welcome to e-Tech Racing Formula Student Team - Inverter Wiki!
 
 This wiki serves as the central hub for the documentation related to the development and implementation of the inverter system for e-Tech Racing. Here you will find detailed information, guidelines, and resources to help you navigate and understand the inverter project.
 
@@ -7,7 +7,7 @@ This wiki serves as the central hub for the documentation related to the develop
 This wiki is divided into chapters and main pages, allowing you to explore the documentation in a structured manner. Here are the main pages per chapter:
 
 
-## Chapter 00: Introduction and Setup
+### Chapter 00: Introduction and Setup
 
 [00.1 About](https://github.com/dweggg/Inverter/wiki/00.1-About)
 
@@ -27,7 +27,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Current development status
 
-## Chapter 01: Control Algorithm
+### Chapter 01: Control Algorithm
 
 [01.1 Understanding the Control Algorithm](https://github.com/dweggg/Inverter/wiki/01.1-Understanding-the-Control-Algorithm)
 - Introduction to Field-Oriented Control and modelling of electric motors
@@ -40,7 +40,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Real world testing
 
-## Chapter 02: Inverter Hardware Design
+### Chapter 02: Inverter Hardware Design
 
 [02.1 Design Requirements](https://github.com/dweggg/Inverter/wiki/02.1-Design-Requirements)
 
@@ -70,7 +70,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Gerber files and manufacturing guidelines
 
-## Chapter 03: Configuration and Tuning
+### Chapter 03: Configuration and Tuning
 
 [03.1 Testing and Calibration](https://github.com/dweggg/Inverter/wiki/03.1-Testing-and-Calibration)
 
@@ -84,7 +84,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Step-by-step troubleshooting process
 
-## Chapter 04: Performance Analysis
+### Chapter 04: Performance Analysis
 
 [04.1 Data Logging and Analysis](https://github.com/dweggg/Inverter/wiki/04.1-Data-Logging-and-Analysis)
 
@@ -98,7 +98,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Alarm systems and fault detection
 
-## Chapter 05: Safety and Compliance
+### Chapter 05: Safety and Compliance
 
 [05.1 Safety Considerations](https://github.com/dweggg/Inverter/wiki/05.1-Safety-Considerations)
 
@@ -112,7 +112,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Compliance testing
 
-## Chapter 06: Future Developments
+### Chapter 06: Future Developments
 
 [06.1 Roadmap and Future Enhancements](https://github.com/dweggg/Inverter/wiki/06.1-Roadmap-and-Future-Enhancements)
 
@@ -124,7 +124,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Collaboration and version control
 
-## Chapter 07: Appendix
+### Chapter 07: Appendix
 
 [07.1 Glossary](https://github.com/dweggg/Inverter/wiki/07.1-Glossary)
 
