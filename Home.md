@@ -23,29 +23,22 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 [00.3 Development History](https://github.com/dweggg/Inverter/wiki/00.3-Development-History)
 
-- Milestones and major updates in the project
+- Past work
 
-- Version control and release notes
+- Current development status
 
 ## Chapter 01: Control Algorithm
 
 [01.1 Understanding the Control Algorithm](https://github.com/dweggg/Inverter/wiki/01.1-Understanding-the-Control-Algorithm)
+- Introduction to Field-Oriented Control and modelling of electric motors
 
-- Overview of the control algorithm developed in MATLAB and Simulink
+- Overview of the control algorithm and simulation model developed in MATLAB and Simulink
 
-- Block diagrams and mathematical models
+[01.2 Testing and Validation](https://github.com/dweggg/Inverter/wiki/01.2-Testing-and-Validation)
 
-[01.2 Implementation in Hardware](https://github.com/dweggg/Inverter/wiki/01.2-Implementation-in-Hardware)
+- Model-based testing of Control Algorithms and strategies
 
-- Hardware design considerations for the control algorithm
-
-- Selection of hardware components
-
-[01.3 Testing and Validation](https://github.com/dweggg/Inverter/wiki/01.3-Testing-and-Validation)
-
-- Procedures for testing the control algorithm in a real-world setup
-
-- Performance evaluation and optimization
+- Real world testing
 
 ## Chapter 02: Inverter Hardware Design
 
@@ -53,41 +46,39 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Specifications and constraints for the inverter hardware
 
-- Input and output requirements
+- Design requirements
 
 [02.2 Component Selection](https://github.com/dweggg/Inverter/wiki/02.2-Component-Selection)
 
-- Selection criteria for key components (e.g., power semiconductors, gate drivers)
+- Power elements
 
-- Trade-offs and considerations
+- Gate drivers
+
+- Feedback
+
+- Other components
 
 [02.3 Schematic Design](https://github.com/dweggg/Inverter/wiki/02.3-Schematic-Design)
 
-- Detailed circuit diagrams and connections
+- Detailed circuit diagrams
 
 - Component placement and layout guidelines
 
 [02.4 PCB Design](https://github.com/dweggg/Inverter/wiki/02.4-PCB-Design)
 
-- PCB layout considerations and best practices
+- PCB layout considerations
 
 - Gerber files and manufacturing guidelines
 
 ## Chapter 03: Configuration and Tuning
 
-[03.1 Parameter Configuration](https://github.com/dweggg/Inverter/wiki/03.1-Parameter-Configuration)
-
-- Setting up control parameters and variables
-
-- Tuning techniques for optimal performance
-
-[03.2 Testing and Calibration](https://github.com/dweggg/Inverter/wiki/03.2-Testing-and-Calibration)
+[03.1 Testing and Calibration](https://github.com/dweggg/Inverter/wiki/03.1-Testing-and-Calibration)
 
 - Test procedures for verifying and calibrating the inverter
 
 - Instrumentation and measurement techniques
 
-[03.3 Troubleshooting Guide](https://github.com/dweggg/Inverter/wiki/03.3-Troubleshooting-Guide)
+[03.2 Troubleshooting Guide](https://github.com/dweggg/Inverter/wiki/03.2-Troubleshooting-Guide)
 
 - Common issues and solutions
 
@@ -101,13 +92,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Data visualization and interpretation
 
-[04.2 Efficiency Measurements](https://github.com/dweggg/Inverter/wiki/04.2-Efficiency-Measurements)
-
-- Techniques for measuring and evaluating the inverter's efficiency
-
-- Calculation methods and analysis
-
-[04.3 Real-time Monitoring and Diagnostics](https://github.com/dweggg/Inverter/wiki/04.3-Real-time-Monitoring-and-Diagnostics)
+[04.2 Real-time Monitoring and Diagnostics](https://github.com/dweggg/Inverter/wiki/04.2-Real-time-Monitoring-and-Diagnostics)
 
 - Implementing real-time monitoring and diagnostics features
 
@@ -121,17 +106,15 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Protective measures and precautions
 
-[05.2 Compliance Standards](https://github.com/dweggg/Inverter/wiki/05.2-Compliance-Standards)
+[05.2 FSG Rules Compliance](https://github.com/dweggg/Inverter/wiki/05.2-FSG-Rules-Compliance)
 
-- Applicable industry standards and regulations
+- Applicable ruling
 
-- Compliance testing and certification
+- Compliance testing
 
 ## Chapter 06: Future Developments
 
 [06.1 Roadmap and Future Enhancements](https://github.com/dweggg/Inverter/wiki/06.1-Roadmap-and-Future-Enhancements)
-
-- Planned future developments and features
 
 - Expansion possibilities and scalability
 
