@@ -27,24 +27,6 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Version control and release notes
 
-[00.4 Coding Conventions](https://github.com/dweggg/Inverter/wiki/00.4-Coding-Conventions)
-
-- Code formatting guidelines and best practices
-
-- Naming conventions and style guide
-
-[00.5 Usage Cheatsheet](https://github.com/dweggg/Inverter/wiki/00.5-Usage-Cheatsheet)
-
-- Quick reference guide for common commands and operations
-
-- Tips and tricks for efficient usage
-
-[00.6 Git Conventions](https://github.com/dweggg/Inverter/wiki/00.6-Git-Conventions)
-
-- Git workflow and branch management
-
-- Commit message guidelines
-
 ## Chapter 01: Control Algorithm
 
 [01.1 Understanding the Control Algorithm](https://github.com/dweggg/Inverter/wiki/01.1-Understanding-the-Control-Algorithm)
@@ -57,7 +39,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Hardware design considerations for the control algorithm
 
-- Selection of microcontrollers and components
+- Selection of hardware components
 
 [01.3 Testing and Validation](https://github.com/dweggg/Inverter/wiki/01.3-Testing-and-Validation)
 
