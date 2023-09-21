@@ -1,7 +1,7 @@
 
-# Welcome to e-Tech Racing Formula Student Team - Inverter Wiki!
+# Welcome to the Inverter Wiki!
 
-This wiki serves as the central hub for the documentation related to the development and implementation of the inverter system for e-Tech Racing. Here you will find detailed information, guidelines, and resources to help you navigate and understand the inverter project.
+This wiki serves as the central hub for the documentation related to the development and implementation of the inverter for e-Tech Racing. Here you will find detailed information, guidelines, and resources to help you navigate and understand the inverter project.
 
 ## Wiki Structure
 This wiki is divided into chapters and main pages, allowing you to explore the documentation in a structured manner. Here are the main pages per chapter:
