@@ -36,11 +36,6 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 - Overview of the control algorithm and simulation model developed in MATLAB and Simulink
 
-[01.2 Testing and Validation](https://github.com/dweggg/Inverter/wiki/01.2-Testing-and-Validation)
-
-- Model-based testing of Control Algorithms and strategies
-
-- Real world testing
 
 ### Chapter 02: Inverter Hardware Design
 
