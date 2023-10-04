@@ -1,6 +1,6 @@
 <div align="center">
-    <p>🚗 &nbsp; [e-Tech Racing](https://github.com/e-Tech-Racing) &nbsp; 🚀</p>
-    <p>📧 Contact Us: [team@e-techracing.com](mailto:team@e-techracing.com)</p>
-    <p>🌐 Visit Our Website: [www.e-techracing.com](https://www.e-techracing.com)</p>
+    <p>🚗 &nbsp; [e-Tech Racing's GitHub](https://github.com/eTechRacing) &nbsp; 🚀</p>
+    <p>📧 Contact Us: [mk.eebe.etechracing@upc.edu](mailto:mk.eebe.etechracing@upc.edu)</p>
+    <p>🌐 Visit Our Website: [www.e-techracing.es](https://www.e-techracing.es)</p>
     <p>📅 Last Updated: September 2023</p>
 </div>
