@@ -11,7 +11,9 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 [00.1 About](https://github.com/dweggg/Inverter/wiki/00.1-About)
 
-- Project Overview and Objectives
+- Project Overview
+
+- Objectives
 
 - Design Requirements
 
