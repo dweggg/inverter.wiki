@@ -12,59 +12,55 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [00.1 About](https://github.com/dweggg/Inverter/wiki/00.1-About)
 
 - Project Overview
-
 - Objectives
-
 - Design Requirements
 
 [00.2 System Architecture](https://github.com/dweggg/Inverter/wiki/00.2-System-Architecture)
 
 - High-level overview of the system architecture
-
 - Block diagrams and component interactions
 
 [00.3 Development History](https://github.com/dweggg/Inverter/wiki/00.3-Development-History)
 
-- Past work
-
-- Current development status
+- Past work and current development status
 
 ### Chapter 01: Control Algorithm
 
 [01.1 Understanding the Control Algorithm](https://github.com/dweggg/Inverter/wiki/01.1-Understanding-the-Control-Algorithm)
-- Introduction to Field-Oriented Control and modelling of electric motors
-
-- Overview of the control algorithm and simulation model developed in MATLAB and Simulink
-
+- 3 phase model of the PMSM
+- Space Vector representation
+- Transformations
+- dq0 model of the PMSM
+- Characteristic curves of the PMSM
+- Most interesting control trajectories
+- Controller - plant interaction diagram
+- Control algorithm used in the project
+- EMR
+- Simulink EMR model
+- PLECS model
 
 ### Chapter 02: Inverter Hardware Design
 
 [02.1 Design Requirements](https://github.com/dweggg/Inverter/wiki/02.1-Design-Requirements)
 
 - Specifications and constraints for the inverter hardware
-
 - Design requirements
 
 [02.2 Component Selection](https://github.com/dweggg/Inverter/wiki/02.2-Component-Selection)
 
 - Power elements
-
 - Gate drivers
-
 - Feedback
-
 - Other components
 
 [02.3 Schematic Design](https://github.com/dweggg/Inverter/wiki/02.3-Schematic-Design)
 
 - Detailed circuit diagrams
-
 - Component placement and layout guidelines
 
 [02.4 PCB Design](https://github.com/dweggg/Inverter/wiki/02.4-PCB-Design)
 
 - PCB layout considerations
-
 - Gerber files and manufacturing guidelines
 
 ### Chapter 03: Configuration and Tuning
@@ -72,13 +68,11 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [03.1 Testing and Calibration](https://github.com/dweggg/Inverter/wiki/03.1-Testing-and-Calibration)
 
 - Test procedures for verifying and calibrating the inverter
-
 - Instrumentation and measurement techniques
 
 [03.2 Troubleshooting Guide](https://github.com/dweggg/Inverter/wiki/03.2-Troubleshooting-Guide)
 
 - Common issues and solutions
-
 - Step-by-step troubleshooting process
 
 ### Chapter 04: Performance Analysis
@@ -86,13 +80,11 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [04.1 Data Logging and Analysis](https://github.com/dweggg/Inverter/wiki/04.1-Data-Logging-and-Analysis)
 
 - Logging data from the inverter for analysis
-
 - Data visualization and interpretation
 
 [04.2 Real-time Monitoring and Diagnostics](https://github.com/dweggg/Inverter/wiki/04.2-Real-time-Monitoring-and-Diagnostics)
 
 - Implementing real-time monitoring and diagnostics features
-
 - Alarm systems and fault detection
 
 ### Chapter 05: Safety and Compliance
@@ -100,13 +92,11 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [05.1 Safety Considerations](https://github.com/dweggg/Inverter/wiki/05.1-Safety-Considerations)
 
 - Safety requirements and guidelines
-
 - Protective measures and precautions
 
 [05.2 FSG Rules Compliance](https://github.com/dweggg/Inverter/wiki/05.2-FSG-Rules-Compliance)
 
 - Applicable ruling
-
 - Compliance testing
 
 ### Chapter 06: Future Developments
@@ -118,7 +108,6 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [06.2 Contributing to the Project](https://github.com/dweggg/Inverter/wiki/06.2-Contributing-to-the-Project)
 
 - Guidelines for contributing to the project
-
 - Collaboration and version control
 
 ### Chapter 07: Appendix
@@ -126,13 +115,11 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [07.1 Glossary](https://github.com/dweggg/Inverter/wiki/07.1-Glossary)
 
 - Definitions of key terms and acronyms used in the project
-
 - Reference for technical terminology
 
 [07.2 External Resources](https://github.com/dweggg/Inverter/wiki/07.2-External-Resources)
 
 - Additional resources and references for further learning
-
 - Books, papers, websites, and tools
 
 
