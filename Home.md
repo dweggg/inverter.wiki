@@ -26,7 +26,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 
 ### Chapter 01: Control Algorithm
 
-[01.1 Understanding the Control Algorithm](https://github.com/dweggg/Inverter/wiki/01.1-Understanding-the-Control-Algorithm)
+[01.1 Mathematical model and control strategies](https://github.com/dweggg/Inverter/wiki/01.1-Mathematical-model-and-control-strategies)
 - 3 phase model of the PMSM
 - Space Vector representation
 - Transformations
