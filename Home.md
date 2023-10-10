@@ -33,6 +33,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 - dq0 model of the PMSM
 - Characteristic curves of the PMSM
 - Most interesting control trajectories
+
 [01.2 Control design and simulation](https://github.com/dweggg/Inverter/wiki/01.2-Control-design-and-simulation)
 - Controller - plant interaction diagram
 - Control algorithm used in the project
