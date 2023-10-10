@@ -63,61 +63,63 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 - PCB layout considerations
 - Gerber files and manufacturing guidelines
 
-### Chapter 03: Configuration and Tuning
+### Chapter 03: Firmware implementation
 
-[03.1 Testing and Calibration](https://github.com/dweggg/Inverter/wiki/03.1-Testing-and-Calibration)
+### Chapter 04: Configuration and Tuning
+
+[04.1 Testing and Calibration](https://github.com/dweggg/Inverter/wiki/04.1-Testing-and-Calibration)
 
 - Test procedures for verifying and calibrating the inverter
 - Instrumentation and measurement techniques
 
-[03.2 Troubleshooting Guide](https://github.com/dweggg/Inverter/wiki/03.2-Troubleshooting-Guide)
+[04.2 Troubleshooting Guide](https://github.com/dweggg/Inverter/wiki/04.2-Troubleshooting-Guide)
 
 - Common issues and solutions
 - Step-by-step troubleshooting process
 
-### Chapter 04: Performance Analysis
+### Chapter 05: Performance Analysis
 
-[04.1 Data Logging and Analysis](https://github.com/dweggg/Inverter/wiki/04.1-Data-Logging-and-Analysis)
+[05.1 Data Logging and Analysis](https://github.com/dweggg/Inverter/wiki/05.1-Data-Logging-and-Analysis)
 
 - Logging data from the inverter for analysis
 - Data visualization and interpretation
 
-[04.2 Real-time Monitoring and Diagnostics](https://github.com/dweggg/Inverter/wiki/04.2-Real-time-Monitoring-and-Diagnostics)
+[05.2 Real-time Monitoring and Diagnostics](https://github.com/dweggg/Inverter/wiki/05.2-Real-time-Monitoring-and-Diagnostics)
 
 - Implementing real-time monitoring and diagnostics features
 - Alarm systems and fault detection
 
-### Chapter 05: Safety and Compliance
+### Chapter 06: Safety and Compliance
 
-[05.1 Safety Considerations](https://github.com/dweggg/Inverter/wiki/05.1-Safety-Considerations)
+[06.1 Safety Considerations](https://github.com/dweggg/Inverter/wiki/06.1-Safety-Considerations)
 
 - Safety requirements and guidelines
 - Protective measures and precautions
 
-[05.2 FSG Rules Compliance](https://github.com/dweggg/Inverter/wiki/05.2-FSG-Rules-Compliance)
+[06.2 FSG Rules Compliance](https://github.com/dweggg/Inverter/wiki/06.2-FSG-Rules-Compliance)
 
 - Applicable ruling
 - Compliance testing
 
-### Chapter 06: Future Developments
+### Chapter 07: Future Developments
 
-[06.1 Roadmap and Future Enhancements](https://github.com/dweggg/Inverter/wiki/06.1-Roadmap-and-Future-Enhancements)
+[07.1 Roadmap and Future Enhancements](https://github.com/dweggg/Inverter/wiki/07.1-Roadmap-and-Future-Enhancements)
 
 - Expansion possibilities and scalability
 
-[06.2 Contributing to the Project](https://github.com/dweggg/Inverter/wiki/06.2-Contributing-to-the-Project)
+[07.2 Contributing to the Project](https://github.com/dweggg/Inverter/wiki/07.2-Contributing-to-the-Project)
 
 - Guidelines for contributing to the project
 - Collaboration and version control
 
-### Chapter 07: Appendix
+### Chapter 08: Appendix
 
-[07.1 Glossary](https://github.com/dweggg/Inverter/wiki/07.1-Glossary)
+[08.1 Glossary](https://github.com/dweggg/Inverter/wiki/08.1-Glossary)
 
 - Definitions of key terms and acronyms used in the project
 - Reference for technical terminology
 
-[07.2 External Resources](https://github.com/dweggg/Inverter/wiki/07.2-External-Resources)
+[08.2 External Resources](https://github.com/dweggg/Inverter/wiki/08.2-External-Resources)
 
 - Additional resources and references for further learning
 - Books, papers, websites, and tools
