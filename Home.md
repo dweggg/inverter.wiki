@@ -29,7 +29,7 @@ This wiki is divided into chapters and main pages, allowing you to explore the d
 [01.1 Mathematical model and control strategies](https://github.com/dweggg/Inverter/wiki/01.1-Mathematical-model-and-control-strategies)
 - 3 phase model of the PMSM
 - Space Vector representation
-- Transformations
+- Transforms
 - dq0 model of the PMSM
 - Characteristic curves of the PMSM
 - Most interesting control trajectories
