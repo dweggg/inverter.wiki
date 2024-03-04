@@ -1,0 +1,1804 @@
+# Desarrollo
+
+## Estudio del modelo matemático del PMSM
+
+En esta sección, se abordará de manera gradual la introducción al
+control vectorial de máquinas eléctricas. Esta sección se asemeja más a
+un conjunto de pasos para comprender completamente el control utilizado
+en los inversores. Es importante tener en cuenta que existen muchas
+simplificaciones matemáticas, suposiciones no justificadas y pasos
+omitidos ya que la extensión de la sección sería extremadamente larga en
+caso de razonar desde cero todos los resultados.
+
+### Modelo trifásico del PMSM
+
+Los motores síncronos de imanes permanentes (PMSM) están hechos de
+hierro, cobre y imanes. Se limita el análisis a máquinas de tres fases,
+aunque el análisis para sistemas con más de tres fases es similar. El
+cobre se distribuye en devanados, que tienen una resistencia y una
+inductancia iguales entre ellas si la máquina está equilibrada. Además,
+cuando el rotor gira, los imanes permanentes inducen una tensión en los
+devanados, lo que se conoce como fuerza contraelectromotriz (FCEM).
+
+Se trabajará con motores cuyos devanados estén conectados en
+configuración estrella, ya que se utiliza con mucha más frecuencia que
+la configuración delta. De todas maneras, es sencillo extender el modelo
+y el control a motores con conexión delta.
+
+<figure>
+<div class="circuitikz">
+<p>(0,0) to [L, l=<span
+class="math inline"><em>L</em><sub><em>s</em></sub></span>, o-] ++(2,0)
+to [R, l=<span
+class="math inline"><em>R</em><sub><em>s</em></sub></span>] ++(2,0) to
+[sV, v=<span class="math inline"><em>e</em><sub><em>a</em></sub></span>,
+invert] ++(2,0) – ++(0,-2);</p>
+<p>(0,-2) to [L, l=<span
+class="math inline"><em>L</em><sub><em>s</em></sub></span>, o-] ++(2,0)
+to [R, l=<span
+class="math inline"><em>R</em><sub><em>s</em></sub></span>] ++(2,0) to
+[sV, v=<span class="math inline"><em>e</em><sub><em>b</em></sub></span>,
+invert] ++(2,0) – ++(0,2);</p>
+<p>(0,-4) to [L, l=<span
+class="math inline"><em>L</em><sub><em>s</em></sub></span>, o-] ++(2,0)
+to [R, l=<span
+class="math inline"><em>R</em><sub><em>s</em></sub></span>] ++(2,0) to
+[sV, v=<span class="math inline"><em>e</em><sub><em>c</em></sub></span>,
+invert] ++(2,0) – ++(0,2);</p>
+<p>(6,-2) node[circ] – ++(0.5,0) node[circ] node[right]<span><span
+class="math inline"><em>N</em></span></span>;</p>
+</div>
+<figcaption>Circuito eléctrico equivalente de un PMSM trifásico en
+configuración estrella.</figcaption>
+</figure>
+
+### Representación en el espacio vectorial
+
+Cuando el PMSM gira, las formas de onda de corriente y voltaje son
+aproximadamente sinusoidales. Siendo un sistema trifásico y equilibrado,
+se vería algo como en la siguiente figura.
+
+<figure>
+
+<figcaption>Sistema trifásico representado en el tiempo.</figcaption>
+</figure>
+
+Todas las ecuaciones se pueden definir a partir de este modelo, pero se
+vuelve muy poco práctico para análisis más complejos. Se introduce una
+forma de representar estas formas de onda en el espacio tridimensional
+${\rm I\!R^3}$, en el que se escogen los ejes $(a, b, c)$. Lo que
+debería esperarse ver es una forma tridimensional en el espacio
+${\rm I\!R^3}$. Se comienza en $t = 0$ y se dibuja un punto en las
+coordenadas $[v_a(0), v_b(0), v_c(0)]$. Luego, se continúa trazando
+puntos mientras se avanza a lo largo del eje del tiempo. La forma se
+puede expresar como curva paramétrica como $[v_a(t), v_b(t), v_c(t)]$.
+Cuando se representa la forma resultante, puede sorprender, ya que es un
+círculo perfectamente plano. Cabe destacar que el orden de los ejes
+depende del contexto, y en este trabajo se toma el sistema de referencia
+mostrado en las siguientes figuras.
+
+<figure>
+<figure>
+
+</figure>
+<figure>
+
+</figure>
+<figure>
+
+</figure>
+<figcaption>Sistema trifásico representado en el Espacio
+Vectorial.</figcaption>
+</figure>
+
+Se puede observar que el sistema trifásico, cuando está equilibrado, se
+puede representar con solo dos variables, ya que la forma resultante es
+bidimensional. Se explorará cómo simplificar esto para facilitar el
+control del PMSM.
+
+### Transformadas
+
+Se puede sospechar que lo que se necesita para representar el sistema
+trifásico con dos variables es un cambio de base, en particular, una
+rotación. El enfoque general sería utilizar la transformada de
+Concordia. La transformada de Clarke es el caso particular para 3
+dimensiones de la transformada de Concordia, que se utiliza para
+cualquier número de dimensiones.
+
+Se pueden encontrar dos transformadas de Clarke: la transformada de
+Clarke ortonormal y la transformada de Clarke de amplitud constante o
+módulo invariante. Además, se pueden considerar el eje $\alpha$ avanzado
+90º respecto al eje $\beta$, o viceversa. Para el análisis y control de
+una máquina eléctrica se suele utilizar la transformada de Clarke de
+amplitud constante con $\alpha$ avanzada.
+
+#### Transformada de Clarke ortonormal
+
+Esta transformada se utiliza cuando la potencia del sistema debe
+permanecer inalterada después de la transformación. Se aplican dos
+rotaciones al marco de referencia $abc$ y se crea el marco de referencia
+$\alpha\beta\gamma$. En este nuevo marco de referencia, la trayectoria
+del vector espacial está completamente contenida en el plano
+$\alpha\beta$ cuando el sistema está equilibrado, y el eje $\gamma$ se
+utiliza para explicar el componente homopolar del sistema (la suma de
+los tres componentes debe ser igual a 0 si el sistema está equilibrado,
+de lo contrario, aparece el componente homopolar).
+
+<figure>
+
+<figcaption>Sistema trifásico representado en el Espacio Vectorial con
+la transformada de Clarke ortonormal superpuesta.</figcaption>
+</figure>
+
+No se derivará la transformada aquí, aunque es necesario comprender lo
+que hace y conocer la matriz de transformación.
+
+Lo que hace la transformada es colocar dos de los ejes del sistema de
+referencia en el plano formado por el círculo generado por el vector
+espacial. El eje restante es perpendicular a ese plano y representa el
+componente homopolar.
+
+A continuación se presenta la forma matricial de la transformada:
+
+$$\begin{bmatrix}
+    \alpha \\
+    \beta \\
+    \gamma
+\end{bmatrix}
+=
+\sqrt{\frac{2}{3}}
+\begin{bmatrix}
+    1 & -\frac{1}{2} & -\frac{1}{2} \\
+    0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \\
+    \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b \\
+    c
+\end{bmatrix}$$
+
+La forma matricial de la transformada inversa es:
+
+$$\begin{bmatrix}
+    a \\
+    b \\
+    c
+\end{bmatrix}
+=
+\sqrt{\frac{2}{3}}
+\begin{bmatrix}
+    1 & 0 & \frac{1}{\sqrt{2}} \\
+    -\frac{1}{2} & \frac{\sqrt{3}}{2} & \frac{1}{\sqrt{2}} \\
+    -\frac{1}{2} & -\frac{\sqrt{3}}{2} & \frac{1}{\sqrt{2}}
+\end{bmatrix}
+\begin{bmatrix}
+    \alpha \\
+    \beta \\
+    \gamma
+\end{bmatrix}$$
+
+Esta transformada tiene la particularidad de mantener constante la
+potencia del sistema, de modo que se cumple la siguiente condición:
+
+$$p(t) = p_{abc} = p_{\alpha\beta\gamma, \text{ortonormal}} = v_a \cdot i_a + v_b \cdot i_b + v_c \cdot i_c = v_\alpha \cdot i_\alpha + v_\beta \cdot i_\beta + v_\gamma \cdot i_\gamma$$
+
+#### Transformada de Clarke de Amplitud Constante
+
+Mantener constante la potencia a lo largo de las transformadas puede ser
+útil en algunos contextos, pero lo que se suele implementar es una
+variante de la transformada de Clarke que mantiene constante la amplitud
+de la magnitud.
+
+La transformada no es ortonormal, ya que ajusta las magnitudes para que
+el módulo de las variables sea el adecuado, pero la rotación se mantiene
+igual.
+
+$$\begin{bmatrix}
+    \alpha' \\
+    \beta' \\
+    \gamma'
+\end{bmatrix}
+=
+\frac{2}{3}
+\begin{bmatrix}
+    1 & -\frac{1}{2} & -\frac{1}{2} \\
+    0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \\
+    \frac{1}{2} & \frac{1}{2} & \frac{1}{2}
+\end{bmatrix}
+\begin{bmatrix}
+    a \\
+    b \\
+    c
+\end{bmatrix}$$
+
+La transformada inversa es la siguiente:
+
+$$\begin{bmatrix}
+    a \\
+    b \\
+    c
+\end{bmatrix}
+=
+\begin{bmatrix}
+    1 & 0 & 1 \\
+    -\frac{1}{2} & \frac{\sqrt{3}}{2} & 1 \\
+    -\frac{1}{2} & -\frac{\sqrt{3}}{2} & 1
+\end{bmatrix}
+\begin{bmatrix}
+    \alpha' \\
+    \beta' \\
+    \gamma'
+\end{bmatrix}$$
+
+Se puede derivar que:
+
+$$p_{abc} = \frac{3}{2} \cdot (v_{\alpha'} \cdot i_{\alpha'} + v_{\beta'} \cdot i_{\beta'} + v_{\gamma'} \cdot i_{\gamma'})$$
+
+#### Transformada de Park
+
+Después de aplicar la transformada de Clarke, todavía quedan dos
+variables sinusoidales ($\alpha\beta$ si se considera $\gamma = 0$), lo
+que dificulta el análisis para que el control sea sencillo. Por lo
+tanto, se aplica otra transformada para convertir estas cantidades
+sinusoidales en constantes.
+
+Ahora, considerando que el vector espacial gira a una velocidad de
+$\omega = 2\pi f$, si se aplica continuamente una rotación alrededor del
+eje $\gamma$ con un ángulo $\theta = \omega  t$, se puede representar el
+vector espacial como una composición de dos variables continuas (en
+lugar de sinusoides). Además, si se sincroniza esta rotación con el
+ángulo del vector espacial (el eje $d$ apuntando al vector espacial), se
+obtiene una variable continua ($d$) y una segunda variable de valor nulo
+($q$).
+
+<figure>
+
+<figcaption>Transformada de Park.</figcaption>
+</figure>
+
+Se puede ver que la transformada es simplemente una rotación a lo largo
+de uno de los ejes de la base:
+
+$$\begin{bmatrix}
+    d \\
+    q \\
+    0
+\end{bmatrix}
+=
+\begin{bmatrix}
+    \cos(\theta) & \sin(\theta) & 0 \\
+    -\sin(\theta) & \cos(\theta) & 0 \\
+    0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+    \alpha \\
+    \beta \\
+    \gamma
+\end{bmatrix}$$
+
+### Modelo *dq0* del PMSM
+
+En esta sección, se convertirá el modelo trifásico inicial del PMSM en
+un modelo continuo en el marco de referencia $d - q$. Antes, se
+omitieron las ecuaciones del modelo trifásico, pero utilizando estas y
+aplicando las transformadas de Clarke y Park, se obtienen las ecuaciones
+que se derivarán en esta sección.
+
+El enfoque general es utilizar la transformada de amplitud constante, lo
+que lleva a estas ecuaciones para las tensiones y corrientes del
+estator:
+
+$$\begin{bmatrix}
+        v_d \\
+        v_q \\
+        v_0
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \cos(\theta) & \sin(\theta) & 0  \\
+        -\sin(\theta) & \cos(\theta) & 0  \\
+        0 & 0 & 1
+    \end{bmatrix}
+    \frac{2}{3}
+    \begin{bmatrix}
+        1 & -\frac{1}{2} & -\frac{1}{2} \\
+        0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \\
+        \frac{1}{2} & \frac{1}{2} & \frac{1}{2}
+    \end{bmatrix}
+    \begin{bmatrix}
+        v_a \\
+        v_b \\
+        v_c
+    \end{bmatrix}$$
+
+$$\begin{bmatrix}
+        i_d \\
+        i_q \\
+        i_0
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        \cos(\theta) & \sin(\theta) & 0  \\
+        -\sin(\theta) & \cos(\theta) & 0  \\
+        0 & 0 & 1
+    \end{bmatrix}
+    \frac{2}{3}
+    \begin{bmatrix}
+        1 & -\frac{1}{2} & -\frac{1}{2} \\
+        0 & \frac{\sqrt{3}}{2} & -\frac{\sqrt{3}}{2} \\
+        \frac{1}{2} & \frac{1}{2} & \frac{1}{2}
+    \end{bmatrix}
+    \begin{bmatrix}
+        i_a \\
+        i_b \\
+        i_c
+    \end{bmatrix}$$
+
+El modelo de circuito equivalente se divide en los circuitos del eje $d$
+y el eje $q$:
+
+<figure>
+<div class="circuitikz">
+<p>(0,0) to [L, l=<span
+class="math inline"><em>L</em><sub><em>d</em></sub></span>, o-] ++(2,0)
+to [R, l=<span
+class="math inline"><em>R</em><sub><em>s</em></sub></span>] ++(2,0) to
+[V, v^=<span
+class="math inline"><em>ω</em><sub><em>e</em></sub> ⋅ <em>L</em><sub><em>q</em></sub> ⋅ <em>i</em><sub><em>q</em></sub></span>,
+invert] ++(2,0) – ++(0,-2); (0,-2) node[circ, fill=none] – ++(6,0);
+(4,-2) to [open, i_=<span
+class="math inline"><em>i</em><sub><em>d</em></sub></span>] (2,-2);
+(0,0) to [open, v^=<span
+class="math inline"><em>v</em><sub><em>d</em></sub></span>] (0,-2);</p>
+</div>
+<div class="circuitikz">
+<p>(0,0) to [L, l=<span
+class="math inline"><em>L</em><sub><em>q</em></sub></span>, o-] ++(2,0)
+to [R, l=<span
+class="math inline"><em>R</em><sub><em>s</em></sub></span>] ++(2,0) to
+[V, v^=<span
+class="math inline"><em>ω</em><sub><em>e</em></sub> ⋅ <em>L</em><sub><em>d</em></sub> ⋅ <em>i</em><sub><em>d</em></sub></span>]
+++(2,0) to [V, v^=<span
+class="math inline"><em>ω</em><sub><em>e</em></sub><em>λ</em><sub><em>m</em></sub></span>]
+++(0,-2); (0,-2) node[circ, fill=none] – ++(6,0); (4,-2) to [open,
+i_=<span class="math inline"><em>i</em><sub><em>q</em></sub></span>]
+(2,-2); (0,0) to [open, v^=<span
+class="math inline"><em>v</em><sub><em>q</em></sub></span>] (0,-2);</p>
+</div>
+<figcaption>Circuitos eléctricos equivalentes del modelo <span
+class="math inline"><em>d</em> − <em>q</em></span> de un
+PMSM.</figcaption>
+</figure>
+
+Se puede observar que:
+
+$$v_d = v_{r_s} - \omega_e \cdot L_q \cdot i_q + v_{L_d}$$
+
+$$v_d = r_s\cdot i_d - \omega_e \cdot L_q \cdot i_q + L_d\cdot\frac{d i_d}{d t}$$
+
+Y:
+
+$$v_q = v_{r_s} - \omega_e \cdot L_d \cdot i_d + \omega_e \cdot \lambda_m + v_{L_q}$$
+
+$$v_q = r_s\cdot i_q - \omega_e \cdot L_d \cdot i_q + \omega_e \cdot \lambda_m + L_q\cdot\frac{d i_q}{d t}$$
+
+Donde:
+
+-   $v_d$ y $v_q$ son las tensiones en los ejes d y q respectivamente.
+
+-   $i_d$ y $i_q$ son las corrientes en los ejes d y q respectivamente.
+
+-   $L_d$ y $L_q$ son las inductancias en los ejes d y q
+    respectivamente.
+
+-   $\omega_e$ es la velocidad eléctrica, que es la velocidad mecánica
+    multiplicada por el número de pares de polos del PMSM
+    ($\omega_e = \omega_m \cdot pp = \omega_m \cdot \frac{n}{2}$).
+
+-   $\lambda_m$ es el flujo magnético generado por los imanes
+    permanentes. La magnitud del flujo magnético generado afecta
+    directamente la magnitud de la tensión inducida en las fases del
+    estator. Este parámetro se puede transformar fácilmente en $k_E$,
+    que es la relación entre la velocidad mecánica del rotor y la
+    tensión generada en las 3 fases.
+
+Hay PMSM cuyos imanes están montados dentro del rotor (IPM) y otros
+cuyos imanes están en la superficie del rotor (SPM). Esta diferenciación
+juega un papel importante en el desarrollo del modelo y el control,
+porque en los SPM se cumple $L_d = L_q$, a menudo escrito solo como $L$.
+Además, si se trata de un IPM, la orientación de los imanes puede
+cambiar las trayectorias del control, de manera que si son imanes
+tangenciales se da $L_d > L_q$ y si son imanes radiales $L_d < L_q$. Se
+desarrollarán las ecuaciones para motores IPM con imanes radiales, pero
+se ha de tener en cuenta que se pueden realizar muchas simplificaciones
+si el motor es un SPM. Una situación que se dará es que algunas
+ecuaciones tienen alguna forma de $L_d - L_q$ como denominador, lo cual
+es bastante problemático si se está tratando de implementar la ecuación
+directamente. Por ese motivo, es mejor diferenciar el tipo de motor
+antes de implementar las ecuaciones. Una solución válida es tener en
+cuenta la anisotropía magnética que suelen presentar la mayoría de SPMs,
+con lo que $L_d < L_q$ y se pueden aplicar las ecuaciones del IPM a
+costa de potencia de cálculo, de ejecutarse el control en tiempo real.
+
+![Tipos de PMSMs según la disposición de los imanes. a) SPM, b) IPM
+radial, c) IPM tangencial.](fig/motor-types){width="70%"}
+
+La potencia eléctrica se define como:
+
+$$p_e = \frac{3}{2}\cdot(v_d i_d + v_q i_q)$$
+
+Si se supone que la máquina es perfectamente eficiente, se puede decir
+que la potencia mecánica es igual a la potencia eléctrica, $p_e = p_m$.
+Sabiendo que $p_m = \omega_m T_{em}$, donde $T_{em}$ es el par
+electromagnético producido, se puede derivar:
+
+$$T_{em} = \frac{3}{2\cdot \omega_m}\cdot(v_d i_d + v_q i_q) = \frac{3}{2\cdot \omega_e}\frac{n}{2}\cdot(v_d i_d + v_q i_q)$$
+
+$$T_{em} = \frac{3}{2}\frac{n}{2}\cdot((L_d - L_q) i_q i_d + \lambda_m i_q)$$
+
+También se puede establecer un límite de voltaje, porque el PMSM
+generalmente se controla con un inversor de fuente de voltaje (VSI)
+modulado por SVPWM y la tensión de salida está limitada a
+$\frac{V_{DC}}{\sqrt{3}}$. En esta ecuación, no se considera la caída de
+tensión por la resistencia del estator $R_s$, ya que haría que las
+ecuaciones fueran muy densas y el efecto de esta caída de voltaje es
+despreciable a altas velocidades.
+
+$$\left(\frac{\frac{V_{DC}}{\sqrt{3}}}{\omega_e}\right)^2 \geq \left(\frac{\lambda_m}{L_d}+i_d\right)^2+(L_q+i_q)^2$$
+
+### Curvas características del PMSM
+
+Las ecuaciones del PMSM son muy útiles cuando se diseña el control y la
+implementación real, pero antes de eso, es muy recomendable verlas en un
+gráfico para comprender mejor algunas de las intuiciones detrás de
+ellas.
+
+#### Curva de par-velocidad y potencia-velocidad
+
+Las primeras curvas estudiadas son las de par-velocidad y
+potencia-velocidad. Definen la intención de diseño del PMSM, ilustrando
+el rendimiento deseado. El objetivo al diseñar el control es tratar de
+igualar o incluso superar estas curvas.
+
+<figure>
+
+<figcaption>Curva de par-velocidad del PMSM.</figcaption>
+</figure>
+
+La curva es una función por tramos, que toma $T_{em,max}$,
+$\omega_{m,max}$ y $P_{m,max}$ como sus parámetros.
+
+La curva es constante desde $\omega_m = 0$ hasta
+$\omega_m = \omega_{m,nom} = \frac{P_{m,max}}{T_{em,max}}$, donde su
+valor es $T_{em,max}$. Esta porción es lo que se conoce como la zona de
+par constante. Desde $\omega_m = \omega_{m,nom}$ hasta
+$\omega_m = \omega_{m,max}$, $T_{em}$ se define como
+$T_{em} = \frac{P_{m,max}}{\omega_m}$, lo que da una curva de tipo
+$y=\frac{a}{x}$. Esto se llama la zona de potencia constante.
+
+$$T_{em} = 
+\begin{cases}
+  T_{em,max} & -\omega_{m,nom} < \omega_m < \omega_{m,nom} \\
+  -T_{em,max} & -\omega_{m,nom} < \omega_m < \omega_{m,nom} \\
+  \frac{P_{m,max}}{\omega_m} & \omega_{m,nom}\leq \omega_m\leq \omega_{m,max} (T_{em,max}),-\omega_{m,max}\leq \omega_m\leq -\omega_{m,nom} (-T_{em,max})\\
+  -\frac{P_{m,max}}{\omega_m} & \omega_{m,nom}\leq \omega_m\leq \omega_{m,max} (-T_{em,max}),-\omega_{m,max}\leq \omega_m\leq -\omega_{m,nom} (T_{em,max})
+\end{cases}$$
+
+Además $P_m$ aumentará linealmente con $\omega_m$ hasta
+$\omega_{m,nom}$, ya que $P_m = T_{em} \cdot \omega_m$. Desde
+$\omega_{m,nom}$ hasta $\omega_{m,max}$, $P_m$ es una recta de valor
+$P_{m,max}$
+
+#### CLC (Círculo de límite de corriente)
+
+Es obvio que la corriente eléctrica suministrada al PMSM debe estar
+limitada. Por lo general, el fabricante del motor establecerá la
+corriente alterna máxima, lo cual se traduce en un límite para $i_d$ y
+$i_q$.
+
+A continuación, se presenta un gráfico muy útil para conocer los límites
+del motor. Se establecen los ejes como $i_d$ e $i_q$. Por ejemplo, si un
+motor está funcionando con $i_d = -1 \, \text{A}$ e
+$i_q = 5 \, \text{A}$, se dibuja un punto en $(-1,5)$. Como se puede
+apreciar, este es un sistema de coordenadas cartesianas. También puede
+convertirse en un sistema de coordenadas polares, que utiliza una
+magnitud y un ángulo. La magnitud del vector será entonces:
+$$I_{s} = \sqrt{i_d^2+i_q^2} [\text{A}]$$
+
+Y el ángulo:
+
+$$\gamma = \arctan\left(\frac{i_q}{i_d}\right) [\text{rad}]$$
+
+Se puede observar que la corriente máxima puede expresarse más
+fácilmente como $I_s$, independientemente del ángulo $\gamma$ (no debe
+confundirse con el $\gamma$ de la transformada de Clarke). Por lo tanto,
+se puede representar
+$I_s = I_{s,\text{max}} , \forall \gamma \in [0,2\pi]$
+
+<figure>
+
+<figcaption>Círculo de límite de corriente.</figcaption>
+</figure>
+
+Resulta ser un círculo, lo cual tiene sentido, ya que es un vector de
+magnitud constante. Además, el vector de corriente
+$I_s\angle \gamma = I_{s,\text{max}} \angle{\frac{3\pi}{4}}$ se
+representa para facilitar su comprensión.
+
+#### TH (Hipérbolas de par)
+
+Si se estudia la ecuación del par, es evidente que $T_{em}$ es una
+función de $(i_d, i_q)$. El resto de parámetros son constantes, por lo
+que se puede establecer un valor fijo de par y deslizar alrededor de
+$(i_d, i_q)$ para generar una curva. La forma de la curva resultante es
+una hipérbola.
+
+$$T_{em} = \frac{3}{2}pp\cdot((L_d - L_q)\cdot I_s^2 \cdot \sin(\gamma)\cos(\gamma) + \lambda_m\cdot I_s\cdot \sin(\gamma))$$
+
+<figure>
+
+<figcaption>Hipérbolas de par.</figcaption>
+</figure>
+
+El gráfico se limita a los cuadrantes 2 y 3 por un motivo ilustrado con
+estas hipérbolas: solo los valores negativos de $i_d$ contribuyen a la
+generación de par. Cuando $i_d>0$, se necesita más corriente para
+generar la misma cantidad de par. Cuanto más alejada está la hipérbole
+del eje $i_d$, más par representa en valor absoluto. Aquellas hipérbolas
+que quedan por encima del eje $i_d$, es decir, $i_q > 0$ son par
+positivo, mientras que si $i_q < 0$, el par es de sentido opuesto.
+
+#### VLE (Elipses de límite de voltaje)
+
+Tomando la ecuación de voltaje presentada anteriormente, se puede
+demostrar que es una elipse. Del mismo modo que con las hipérbolas de
+par, se pueden establecer una velocidad y una tensión, y deslizar
+valores de $(i_d, i_q)$ para generar la curva.
+
+$$1 \geq \frac{\left(\frac{\lambda_m}{L_d}+i_d\right)^2}{\left(\frac{\frac{V_{DC}}{\sqrt{3}}}{\omega_e}\right)^2}+\frac{(L_q+i_q)^2}{\left(\frac{\frac{V_{DC}}{\sqrt{3}}}{\omega_e}\right)^2}$$
+
+<figure>
+
+<figcaption>Elipses de límite de voltaje con <span
+class="math inline"><em>I</em><sub><em>s</em><em>c</em></sub> &gt; <em>I</em><sub><em>s</em>, <em>m</em><em>a</em><em>x</em></sub></span>.</figcaption>
+</figure>
+
+Al representar estas elipses, normalmente se anotan los valores de
+velocidad en rpm mecánicas, ya que es mucho más fácil hacerse una idea
+de los límites del motor junto al resto de curvas
+($\omega_m \, [\text{rpm}] = \frac{1}{pp} \omega_e \left[\frac{\text{rad}}{s}\right] \cdot \frac{60}{2\pi}$).
+
+Las elipses se reducen a medida que la velocidad aumenta. El foco de las
+elipses está ubicado exactamente en
+$(i_d, i_q)=(-I_{sc}, 0) = \left(-\frac{\lambda_m}{L_d},0\right)$. En el
+gráfico anterior, el foco está fuera del círculo de límite de corriente,
+pero no siempre es el caso. Si $I_{sc} \leq I_{s,max}$, teóricamente el
+motor puede alcanzar una velocidad infinita, ya que las elipses colapsan
+en un solo punto.
+
+<figure>
+
+<figcaption>Elipses de límite de voltaje con <span
+class="math inline"><em>I</em><sub><em>s</em><em>c</em></sub> ≤ <em>I</em><sub><em>s</em>, <em>m</em><em>a</em><em>x</em></sub></span>.</figcaption>
+</figure>
+
+## Control del PMSM en el espacio d-q
+
+### Trayectorias de control
+
+Después de conocer los límites de la máquina, se pueden establecer
+criterios para decidir cuánto $i_d$ y $i_q$ (o $I_s$ y $\gamma$) se
+deben aplicar al PMSM para que se comporte mecánicamente como se desee.
+El conjunto de puntos de trabajo que definen un comportamiento se llama
+trayectoria y existen una multitud de ellas. Por ejemplo, se puede
+desear que el motor produzca la mayor cantidad de par posible con la
+mínima corriente. Pero también se podría querer que tenga un cierto
+factor de potencia o que mantenga el par constante subiendo la
+velocidad, etc.
+
+En un monoplaza de Formula Student, se desea que la salida de par esté
+perfectamente controlada y conocida para que el algoritmo de dinámica
+vehicular pueda estimar correctamente las fuerzas en los neumáticos.
+También es deseable que el motor pueda girar más rápido cuando no se
+requiere más par, ya que no es necesaria mucha tracción a altas
+velocidades del vehículo. Además, es necesario que sea eficiente para
+aprovechar mejor la energía de la batería. Con estos requisitos en
+mente, se estudian 4 trayectorias de control adecuadas para esta
+aplicación.
+
+#### MTPA (Máximo Par por Amperio)
+
+La trayectoria de control más utilizada es el MTPA, o Máximo Par por
+Amperio. Como su nombre indica, minimiza la corriente para entregar un
+par determinado. La condición que se debe cumplir es:
+
+$$\frac{\partial T_{em}}{\partial \gamma} = 0$$
+
+La expresión analítica se desarrolla como:
+
+$$T_{em} = \frac{3}{2}pp\cdot((L_d - L_q)\cdot I_s^2 \cdot \sin(\gamma)\cos(\gamma) + \lambda_m\cdot I_s\cdot \sin(\gamma))$$
+
+$$\frac{\partial T_{em}}{\partial \gamma} = \frac{\partial}{\partial \gamma} \frac{3}{2}pp\cdot(I_s^2 \cos(\gamma)\sin(\gamma)\cdot((L_d - L_q) + \lambda_m I_s \sin(\gamma)) = 0$$
+
+$$I_{s,\text{MTPA}} = -\frac{\lambda_m \cos(\gamma)}{(2\cdot\cos(\gamma)^2 - 1)\cdot(L_d-L_q)}$$
+
+Para la aplicación de esta trayectoria en el control se busca el ángulo
+como función de la corriente, y para ello se debe despejar
+$\gamma_{MTPA}$ de la expresión.
+
+$$\gamma_{\text{MTPA}} = \frac{\pi}{2} + \arcsin(\frac{\lambda_m \pm \sqrt{8(L_d-L_q)^2 \cdot I_s^2 + \lambda_m^2}}{4\cdot I_s(L_d-L_q)})$$
+
+El resultado de graficar esta expresión sobre el plano $(i_d, i_q)$ deja
+a la vista que el módulo de corriente es mínimo para cada hipérbola de
+par.
+
+<figure>
+
+<figcaption>Trayectoria MTPA.</figcaption>
+</figure>
+
+#### CTC (Curva de Torque Constante)
+
+Como se puede observar, las hipérbolas de torque definen una trayectoria
+la cual permite mantener un par constante. Recordando las elipses de
+tensión, para un mismo valor de $V_s$ las elipses se contraen hacia el
+foco a medida que la velocidad aumenta. Esto significa que siguiendo la
+curva de torque constante de derecha a izquierda se puede mantener el
+par aumentando la velocidad. Usando la expresión del torque se puede
+obtener directamente:
+$$T_{em} = \frac{3}{2}pp\cdot((L_d - L_q)\cdot I_s^2 \cdot \sin(\gamma)\cos(\gamma) + \lambda_m\cdot I_s\cdot \sin(\gamma))$$
+
+$$I_{s,\text{CTC}} = \frac{\lambda_m}{L_d} \cdot \frac{\sqrt{\sin(\gamma)^2+\frac{2\cdot\frac{L_d-L_q}{L_d}\cdot\sin(2\gamma)\cdot T_{em}\cdot2 L_d}{3\cdot pp \cdot \lambda_m^2}}-\sin(\gamma)}{\sin(2\gamma)\cdot(\frac{L_d-L_q}{L_d})}$$
+
+<figure>
+
+<figcaption>Trayectoria CTC.</figcaption>
+</figure>
+
+#### MTPV (Máximo Par por Voltio)
+
+Existe una trayectoria que permite maximizar el par entregado por el
+motor en rangos de velocidad muy altos donde el límite es la tensión que
+puede sintetizar la controladora. La condición que se debe cumplir es:
+
+$$\frac{\partial T_{em}}{\partial \delta} = 0$$
+
+Donde $\delta$ es el ángulo del vector de tensión $V_s$. La expresión
+analítica se desarrolla como:
+
+$$T_{em} = \frac{3}{2}pp\cdot((L_d - L_q) i_q i_d + \lambda_m i_q)$$
+
+Se neglige la caída de tensión resistiva del estator.
+$$i_d = \frac{v_q}{\omega_e \cdot L_d} - \frac{\lambda_m}{L_d}; i_q = -\frac{v_d}{\omega_e \cdot L_q}$$
+
+$$T_{em} = \frac{3}{2}pp\cdot\left((L_d - L_q) (-\frac{v_d}{\omega_e \cdot L_q}) (\frac{v_q}{\omega_e \cdot L_d} - \frac{\lambda_m}{L_d}) + \lambda_m (-\frac{v_d}{\omega_e \cdot L_q})\right)$$
+
+$$T_{em} = \frac{3}{2}pp\cdot\left((L_d - L_q) (-\frac{V_s \cdot \cos(\delta)}{\omega_e \cdot L_q}) (\frac{V_s \cdot \sin(\delta)}{\omega_e \cdot L_d} - \frac{\lambda_m}{L_d}) + \lambda_m (-\frac{V_s \cdot \cos(\delta)}{\omega_e \cdot L_q})\right)$$
+
+$$\begin{split}
+\frac{\partial T_{em}}{\partial \delta} = \frac{3}{2}pp\cdot (
+(L_d - L_q) \cdot (\frac{V_s \cdot \sin(\delta)}{\omega_e \cdot L_q}) \cdot (\frac{V_s \cdot \sin(\delta)}{\omega_e \cdot L_d} - \frac{\lambda_m}{L_d})\\
+-\left(\frac{V_s \cdot \cos(\delta)}{\omega_e}\right)^2 \cdot \frac{L_d - L_q}{L_d\cdot L_q}\\ 
+-\frac{\lambda_m \cdot V_s \cdot \sin(\delta)}{L_q \cdot \omega_e} ) = 0
+\end{split}$$
+
+$$\begin{split}
+I_{s,MTPV} = \frac{\lambda_m}{L_d} ( \frac{-(2 - \frac{L_q}{L_d}) \cos(\gamma)}{2(1 - \frac{L_q}{L_d})(1 + (\frac{L_q}{L_d})^2) \cos(\gamma)^2 - 2(1 - \frac{L_q}{L_d}) (\frac{L_q}{L_d})^2}\\
+-\frac{\sqrt{(2 - \frac{L_q}{L_d})^2 \cos(\gamma)^2 - 4(1 - \frac{L_q}{L_d})(1 + (\frac{L_q}{L_d})^2) \cos(\gamma)^2 - 4(1 - \frac{L_q}{L_d}) (\frac{L_q}{L_d})^2}}{2(1 - \frac{L_q}{L_d})(1 + (\frac{L_q}{L_d})^2) \cos(\gamma)^2 - 2(1 - \frac{L_q}{L_d}) (\frac{L_q}{L_d})^2} )
+\end{split}$$
+
+Cabe destacar que esta trayectoria solamente se puede ejecutar si se
+cumple la condición de que $I_{sc} \leq I_{s,max}$.
+
+<figure>
+
+<figcaption>Trayectoria MTPV.</figcaption>
+</figure>
+
+#### CVL (Límites de Corriente y Voltaje)
+
+Por último, se presentan los límites eléctricos del motor y del
+convertidor. El límite de corriente consiste simplemente en saturar la
+magnitud de la corriente de manera que no sobrepase el valor máximo
+establecido. La trayectoria sería sencillamente seguir el círculo de
+corriente anteriormente presentado (CLC), con la siguiente expresión:
+
+$$I_{s,\text{CLC}} = I_{s,\text{max}} , \forall \gamma \in [0,2\pi]$$
+
+<figure>
+
+<figcaption>Trayectoria CLC.</figcaption>
+</figure>
+
+El límite de tensión del motor en realidad se puede entender como la
+velocidad máxima a la que se puede llegar con una determinada tensión.
+Por ello, se usa la expresión de las elipses de tensión (VLE):
+
+$$1 \geq \frac{\left(\frac{\lambda_m}{L_d}+I_s \cdot \cos(\gamma)\right)^2}{\left(\frac{\frac{V_{DC}}{\sqrt{3}}}{\omega_e}\right)^2}+\frac{(L_q+I_s \cdot \sin(\gamma))^2}{\left(\frac{\frac{V_{DC}}{\sqrt{3}}}{\omega_e}\right)^2}$$
+
+Igual que para el resto de trayectorias, se debe obtener una expresión
+de la elipse en función de $I_s$ y $\gamma$. Ya que no es trivial
+despejar estas variables de la expresión anterior, se manipula usando la
+ecuación polar de la elipse desplazada del origen:
+$$\rho(\theta) = \frac{b^2 x \cos (\theta ) + a^2 y \sin (\theta )\pm a b \sqrt{\left(a^2-x^2\right) \sin ^2(\theta )+\left(b^2-y^2\right) \cos ^2(\theta )+2 x y \sin (\theta ) \cos (\theta )}}{a^2 \sin ^2(\theta )+b^2 \cos ^2(\theta )}$$
+
+Dado que estas elipses tan solo están desplazadas en el eje $x$, se
+pueden eliminar todos los términos referentes al desplazamiento en $y$.
+$$\rho(\theta) = \frac{b^2 x \cos (\theta ) \pm a b \sqrt{\left(a^2-x^2\right) \sin ^2(\theta )+\left(b^2\right) \cos ^2(\theta )}}{a^2 \sin ^2(\theta )+b^2 \cos ^2(\theta )}$$
+
+Sustituyendo por los términos conocidos:
+
+$$I_{s,\text{VLE}} = \frac{\left(\frac{V_s}{L_q\cdot \omega_e}\right)^2 \left(-\frac{\lambda_m}{L_d}\right) \cos (\gamma) \pm \frac{V_s}{L_d\cdot \omega_e} \frac{V_s}{L_q\cdot \omega_e} \sqrt{\left(\frac{V_s}{L_d\cdot \omega_e}\right)^2- \left(-\frac{\lambda_m}{L_d}\right)^2 \sin^2(\gamma) + \left(\frac{V_s}{L_q\cdot \omega_e}\right)^2 \cos^2(\gamma)}}{\left(\frac{V_s}{L_d\cdot \omega_e}\right)^2 \sin^2(\gamma) + \left(\frac{V_s}{L_q\cdot \omega_e}\right)^2 \cos^2(\gamma)}$$
+
+<figure>
+
+<figcaption>Trayectoria VLE.</figcaption>
+</figure>
+
+Además, el inversor es capaz de sintetizar un máximo de
+$V_s = \frac{V_{DC}}{\sqrt{3}}$ utilizando SVPWM, por lo tanto, se debe
+saturar la consigna de tensión a ese valor. Adicionalmente, por
+seguridad, se multiplica por un factor de seguridad $K_{FW}$ menor a 1.
+
+$$V_{s,\text{max}} \leq \frac{V_{DC}}{\sqrt{3}}\cdot K_{FW}$$
+
+### Diseño y simulación del control
+
+En esta sección, se aborda la implementación del modelo matemático del
+PMSM en un entorno de simulación. Además, se detallan los pasos
+cruciales en el diseño del control, destacando la implementación del
+lazo de control de corriente, el modelo promediado y conmutado del
+inversor, o la integración de las trayectorias y la estrategia de
+debilitamiento de campo. Disponer de un modelo de simulación completo
+permite ganar mucha comprensión sobre el sistema estudiado, pero por el
+coste computacional suele ser inviable juntar muchos sistemas en una
+misma simulación.
+
+#### EMR (Representación macroscópica energética)
+
+En primer lugar, se tratará de crear un modelo que permita simular la
+dinámica electromecánica del PMSM, así como el entorno mecánico en el
+que se encuentra (vehículo eléctrico) e integrar el control vectorial.
+Para ello se usará un estándar para modelizar sistemas de potencia, la
+representación macroscópica energética o EMR por sus siglas en inglés.
+El concepto se basa en agrupar o dividir las diferentes etapas en las
+que la potencia se transforma, utilizando el principio de
+acción-reacción y el principio causal (la causa del efecto causa-efecto
+es que el efecto causa-efecto es a su vez causa y efecto).
+
+En primer lugar se modeliza la planta eléctrica del PMSM. Se utiliza el
+modelo con el marco de referencia rotativo $d-q$ por su sencillez. Para
+ello se implementan las diferentes ecuaciones del motor en bloques
+separados siguiendo el estándar de la EMR.
+
+![Bloques que representan el PMSM.](fig/motorEMR1.png){width="70%"}
+
+<figure>
+<figure>
+<img src="fig/motorEMR2.png" />
+<figcaption>Circuito eléctrico.</figcaption>
+</figure>
+<figure>
+<img src="fig/motorEMR3.png" />
+<figcaption>Conversión electromecánica</figcaption>
+</figure>
+<figcaption>Detalle de los bloques del PMSM</figcaption>
+</figure>
+
+También se modela la planta mecánica del motor, así como la transmisión
+de la potencia mecánica a las ruedas y al vehículo.
+
+![Planta mecánica.](fig/carEMR.png){width="95%"}
+
+#### Lazos de corriente y modelo promediado del inversor
+
+Como se ha visto hasta ahora, es práctico utilizar la corriente para
+controlar el motor. Por ello, se implementa un lazo de corriente
+utilizando controladores PI para el eje $d$ y para el eje $q$ por
+separado. Como el inversor se utiliza como fuente de tensión, la salida
+de estos PI es la consigna de tensión. Dado que el motor genera una
+fuerza contraelectromotriz, se añade como *feed-forward* a los
+controladores. La salida del controlador no se satura directamente, sino
+que se implementa una saturación posterior la cual se realimenta al
+controlador para usar una técnica de *anti-windup*. Las constantes de
+los controladores se ajustan de la siguiente manera:
+
+$$M_p = 15\% , t_s = T_s \cdot 20$$
+
+Donde $T_s$ es la inversa de la frecuencia de control.
+
+$$\xi = \sqrt{\frac{\log(M_p)^2}{\pi^2 + \log(M_p)^2}}$$
+$$\omega_n = \frac{3}{\xi \cdot t_s}$$
+$$Kp_{id} = 2 \cdot \xi \cdot \omega_n \cdot L_d - r_s$$
+$$Ki_{id} = \omega_n^2 \cdot L_d$$
+$$Kp_{iq} = 2 \cdot \xi \cdot \omega_n \cdot L_q - r_s$$
+$$Ki_{iq} = \omega_n^2 \cdot L_q \quad$$
+
+<figure>
+<figure>
+<img src="fig/PIEMR_out.png" />
+</figure>
+<figure>
+<img src="fig/PIEMR_in.png" />
+</figure>
+<figcaption>Bloque de los lazos de corriente.</figcaption>
+</figure>
+
+Para las simulaciones se han implementado los siguientes parámetros de
+motor, ya que aunque a fecha de redacción de este documento no está
+fabricado, se han estimado de manera que se cumplan los requisitos del
+motor.
+
+  Parámetros del Motor                           
+  ------------------------- -------- ----------- -------------------------------------------
+  Parámetro                 Valor    Unidades    Descripción
+  pp                        3        ad          Número de pares de polos
+  $\lambda_m$               52.615   mWb         Flujo magnético de los imanes permanentes
+  $L_d$                     1.887    mH          Inductancia en el eje d
+  $L_q$                     2.831    mH          Inductancia en el eje q
+  $R_s$                     150      m$\Omega$   Resistencia de fase del estator
+  $\omega_{\text{m,max}}$   20000    rpm         Velocidad angular máxima del motor
+  $T_{\text{em,max}}$       26       N·m         Par máximo del motor
+  $V_{\text{bat}}$          540      V           Voltaje de la batería DC
+  $I_{\text{s,max}}$        108      A           Corriente máxima en los ejes d-q
+
+![Simulación de los PIs de corriente, con una consigna de
+$(i_d, i_q) = (-8, 30) A$.](fig/idiq_plot_PI.png){width="75%"}
+
+Tras obtener las consignas de tensión, se modela el inversor VSI con
+SVPWM con un modelo promediado, es decir, sin llegar a generar una señal
+conmutada por PWM. Se usan relaciones básicas para convertir las
+magnitudes eléctricas del espacio $d-q$ a DC. Además se incorpora la
+fuente de energía del sistema, la batería, con un simple modelo RC.
+
+![Bloques que contienen el modelo promediado del VSI con
+SVPWM.](fig/VSIEMR_out.png){width="25%"}
+
+<figure>
+<figure>
+<img src="fig/VSIEMR_in1.png" />
+</figure>
+<figure>
+<img src="fig/VSIEMR_in2.png" />
+</figure>
+<figcaption>Detalle de los bloques del VSI.</figcaption>
+</figure>
+
+#### Implementación de las trayectorias de control
+
+Con lo anteriormente desarrollado solamente se pueden consignar las
+corrientes $i_d$ e $i_q$ manualmente, pero el objetivo es consignar el
+par y que el propio control sea capaz de gestionar el debilitamiento de
+campo. Por ello, se implementan las ecuaciones presentadas en el
+apartado anterior en bloques de código.
+
+La estrategia es la siguiente: Se implementan las ecuaciones de las
+trayectorias cuya salida es una corriente (CLC, CTC, MTPV y VLE) y se
+selecciona la mínima, o en caso de estar en zona de debilitamiento de
+campo, la óptima, que no necesariamente es la mínima. En paralelo, se
+calcula el ángulo que correspondería a la trayectoria del MTPA, y se
+añade un control integral que aumenta el valor del ángulo controlando la
+tensión para poder entrar en el resto de trayectorias. Este integrador
+sería justamente el controlador de debilitamiento de campo y se encarga
+de que la consigna de ángulo no haga sobrepasar el límite de tensión
+establecido por el bus DC con un cierto factor de seguridad. Se trabaja
+con módulos de corriente siempre positivos, y ángulos comprendidos entre
+$\gamma \in [\frac{\pi}{2}, \pi]$. Para obtener par negativo,
+simplemente se multiplica el ángulo $\gamma$ por el signo de la consigna
+de par, atendiendo específicamente al caso de par igual a cero.
+
+![Modelo EMR completo.](fig/EMR_FULL.png){width="100%"}
+
+![Detalle del bloque del lazo de control
+vectorial.](fig/EMR_control.png){width="100%"}
+
+Para comprobar el funcionamiento y la estabilidad del control, se
+realiza una simulación en la que la consigna de par está extraída de un
+perfil de conducción real.
+
+<figure>
+<figure>
+<img src="fig/Tem_plot.png" />
+<figcaption>Torque electromagnético (<span
+class="math inline"><em>T</em><sub><em>e</em><em>m</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/idiq_plot.png" />
+<figcaption>Corrientes (<span
+class="math inline"><em>I</em><sub><em>d</em></sub> − <em>I</em><sub><em>q</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/id-iq_plot.png" />
+<figcaption>Corriente (<span
+class="math inline"><em>I</em><sub><em>d</em></sub></span>) vs Corriente
+(<span
+class="math inline"><em>I</em><sub><em>q</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/wm_Tem_plot.png" />
+<figcaption>Velocidad mecánica (<span
+class="math inline"><em>ω</em><sub><em>m</em></sub></span>) vs Torque
+electromagnético (<span
+class="math inline"><em>T</em><sub><em>e</em><em>m</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/wm_plot.png" />
+<figcaption>Velocidad mecánica (<span
+class="math inline"><em>ω</em><sub><em>m</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/vdvqPI_plot.png" />
+<figcaption>Voltajes (<span
+class="math inline"><em>V</em><sub><em>d</em></sub> − <em>V</em><sub><em>q</em></sub></span>).</figcaption>
+</figure>
+<figcaption>Resultados de la simulación.</figcaption>
+</figure>
+
+Se puede observar que en esta simulación se ha limitado el
+comportamiento de la frenada regenerativa a la trayectoria del MTPA. En
+la implementación real se han explorado los límites para poder ofrecer
+una mejor respuesta del motor regenerando a altas velocidades, ya que
+esto supone un reto adicional por la elevada tensión generada por la
+fuerza contraelectromotriz del motor.
+
+#### Modelo conmutado
+
+Dado que el inversor realmente es una fuente conmutada, se debe modelar
+utilizando una herramienta que lo permita. Utilizando el modelo EMR
+generado en Simulink se ha implementado la conmutación, pero el tiempo
+de simulación es demasiado grande como para que sea una herramienta
+práctica para el desarrollo.
+
+![Bloques que contienen el modelo conmutado del VSI con
+SVPWM.](fig/EMR_VSIsw_out.png){width="25%"}
+
+<figure>
+<figure>
+<img src="fig/EMR_VSIsw_in1.png" />
+</figure>
+<figure>
+<img src="fig/EMR_VSIsw_in2.png" />
+</figure>
+<figcaption>Detalle de los bloques del VSI conmutado.</figcaption>
+</figure>
+
+![Duty cycles y tensiones alternas.](fig/abc_plot.png){width="85%"}
+
+Por ello se desarrolla un modelo en PLECS que incorpora el lazo de
+control, el inversor con MOSFETs, la planta mecánica simplificada, y a
+la cual se le discretiza la adquisición y el control, de manera que es
+una aproximación muy realista de la posterior implementación en un
+microcontrolador. Además se incorporan cálculos de pérdidas y
+eficiencia.
+
+![Modelo de simulación en PLECS.](fig/PLECS_overall){width="70%"}
+
+Se puede observar que la representación de los bloques en este modelo no
+sigue el EMR, ya que se elige una implementación más práctica y
+realista. Destaca la implementación de las funciones de control
+utilizando la librería PERGAMON, desarrollada por el CITCEA-UPC. Esta
+librería reproduce completamente el código de las funciones matemáticas
+implementadas en el control, como los PIs, el SVPWM\..., en el software
+PLECS, lo que facilita la correlación de cualquier modelo con la
+realidad.
+
+A continuación se presentan los diferentes bloques que forman el modelo.
+
+![Planta electromecánica del conjunto
+fuente-inversor-motor-carga.](fig/PLECS_plant){width="70%"}
+
+![Detalle del subbloque VSI, donde se realiza la conexión electrotérmica
+de los módulos de potencia a la fuente DC, al motor y a la
+*coldplate*.](fig/PLECS_mosfets){width="70%"}
+
+![Tanto los MOSFETs como los diodos integrados están modelados
+térmicamente de mano del fabricante, lo que facilita mucho la estimación
+de pérdidas y la simulación
+térmica.](fig/PLECS_MOSFETs-thermal){width="70%"}
+
+![Se modelan los tiempos de adquisición del ADC mediante el uso de *zero
+order holds*. Se implementa la transformada de las corrientes, tanto de
+$a,b,c$ al espacio $d-q$ como de coordenadas cartesianas a coordenadas
+polares.](fig/PLECS_acq){width="70%"}
+
+![Saturación y síntesis de las tensiones $V_d$ y $V_q$ mediante la
+transformada de Clarke inversa y la modulación SVPWM de la librería
+PERGAMON. Se modelan también los tiempos muertos de la
+modulación.](fig/PLECS_voltage){#fig:plecsvoltage width="70%"}
+
+![Los lazos de corriente están implementados con PIs discretos de la
+librería PERGAMON y afinados analíticamente con el procedimiento
+mostrado anteriormente.](fig/PLECS_current-loop){width="70%"}
+
+![Consigna de corriente con debilitamiento de
+campo.](fig/PLECS_currentref){width="90%"}
+
+![Detalle del bloque de cálculo de corriente, donde se implementan las
+trayectorias de control del PMSM como ecuaciones analíticas
+resueltas.](fig/PLECS_currentref1){width="70%"}
+
+![Consigna de par y lazo de velocidad como saturación de la consigna de
+par.](fig/PLECS_tqspeed){width="90%"}
+
+![Cálculo de pérdidas, eficiencia y factor de
+potencia.](fig/PLECS_losses){width="70%"}
+
+![Visualización y registro de las variables de interés para el análisis
+y el procesamiento de datos.](fig/PLECS_scopes){width="40%"}
+
+<figure>
+<figure>
+<img src="fig/PLECS_Tem.png" />
+<figcaption>Torque electromagnético (<span
+class="math inline"><em>T</em><sub><em>e</em><em>m</em></sub></span>) vs
+Velocidad mecánica (<span
+class="math inline"><em>ω</em><sub><em>m</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/PLECS_idiq.png" />
+<figcaption>Corrientes (<span
+class="math inline"><em>I</em><sub><em>d</em></sub> − <em>I</em><sub><em>q</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/PLECS_id-iq.png" />
+<figcaption>Corriente (<span
+class="math inline"><em>I</em><sub><em>d</em></sub></span>) vs Corriente
+(<span
+class="math inline"><em>I</em><sub><em>q</em></sub></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/PLECS_gamma.png" />
+<figcaption>Ángulo de corriente (<span
+class="math inline"><em>γ</em></span>).</figcaption>
+</figure>
+<figure>
+<img src="fig/PLECS_thermal.png" />
+<figcaption>Temperatura y pérdidas del inversor.</figcaption>
+</figure>
+<figure>
+<img src="fig/PLECS_vdvq.png" />
+<figcaption>Voltajes (<span
+class="math inline"><em>V</em><sub><em>d</em></sub> − <em>V</em><sub><em>q</em></sub></span>).</figcaption>
+</figure>
+<figcaption>Resultados de la simulación.</figcaption>
+</figure>
+
+## *Hardware*
+
+### Requisitos y pre-concepto
+
+Para definir los requisitos del inversor de tracción, es crucial
+considerar las restricciones y exigencias del tren de potencia que
+impone la normativa de la competición, así como los parámetros
+eléctricos del vehículo en particular en el cual se va a implementar.
+
+#### Potencia
+
+La norma ***EV2.2.1*** dicta que la potencia en la salida de la batería
+no debe exceder los 80 kW. Esta restricción es crucial en el diseño del
+inversor, ya que se prevé que el vehículo sea impulsado por un solo
+convertidor con esta potencia máxima. Por ende, el inversor debe estar
+dimensionado para manejar máximos de potencia de hasta 80 kW. Dado que
+se trata de un inversor doble, la asignación de potencia se divide en 40
+kW por motor, aunque se podría necesitar más potencia en uno de los
+motores durante la aceleración en una curva. Esta decisión se toma
+pensando en el futuro del equipo, cuando implemente 4 motores, lo que
+dotaría al vehículo de hasta 160 kW de máximo. Sin embargo, en ese
+escenario, solo se podrían utilizar 80 kW repartidos entre las 4 ruedas,
+con un máximo de 40 kW por rueda.
+
+La prueba donde se espera utilizar esta potencia máxima es la
+*Acceleration*, donde se podría requerir de los 80 kW durante un máximo
+de 10 segundos, siendo esta una aproximación muy conservadora. Por lo
+tanto, la potencia máxima queda como:
+
+$P_{out, max} = 80 kW (2 \times 40 kW)$
+
+Por otro lado, el requisito de potencia media es distinto. Sería un
+error dimensionar la potencia media del inversor como el valor máximo,
+ya que esto conduciría a un sobredimensionamiento excesivo de la
+refrigeración, los conductores, los conectores y los dispositivos de
+potencia. En cambio, se opta por determinar el valor medio de potencia
+requerido durante la prueba más exigente, la *Endurance*. En esta
+prueba, el vehículo debe recorrer aproximadamente 22 km, lo que equivale
+a alrededor de media hora de uso continuo. En la *Endurance*, considerar
+la frenada regenerativa es esencial, ya que aumenta el valor medio de la
+potencia total, sumándose a la potencia de tracción. Se ha calculado el
+valor medio de potencia a partir de una simulación de la *Endurance* que
+llega a máximos de 80 kW:
+
+<figure>
+<figure>
+<img src="fig/powerRMS" />
+</figure>
+<figure>
+<img src="fig/powerRMS-zoom" />
+</figure>
+<figcaption>Potencia instantánea que sale de la batería en un evento de
+<em>Endurance</em> (Tiempo completo y detalle de un
+fragmento).</figcaption>
+</figure>
+
+A continuación se muestra el cálculo del valor RMS de la potencia
+requerida, basado en los datos de potencia:
+
+        % Calcular el cuadrado de los valores de potencia
+        power_squared = power_time.Data.^2;
+        
+        % Calcular el promedio de los valores cuadrados
+        mean_power_squared = mean(power_squared);
+        
+        % Tomar la raíz cuadrada del promedio de los valores cuadrados para obtener el valor RMS
+        power_rms = sqrt(mean_power_squared);
+        
+        power_rms =
+        
+        2.3193e+04
+
+Esto demuestra que el valor medio de potencia requerido es
+considerablemente menor que el pico máximo, en concreto un
+$\frac{23.2 kW}{80 kW} = 29\%$. Por lo tanto, se dimensiona el inversor
+considerando una potencia media de 35 kW, es decir, 17.5 kW por motor.
+Esta cifra proporciona un margen de seguridad de 11.8 kW respecto a la
+simulación, lo que permite algo de juego en el reparto de potencia entre
+ambos motores. De esta manera, la potencia constante queda como:
+
+$P_{out, const} = 35 kW (2 \times 17.5 kW)$
+
+Cabe destacar que se está calculando la potencia aparente del
+convertidor, ya que la potencia activa y la reactiva se reparten en
+función del factor de potencia, que no es constante y depende de la
+planta mecánica y la situación del motor. La potencia activa es la que
+usa el motor para acelerar o frenar, y la reactiva la consume o
+suministra el DC-link. Otra nota es que la simulación es poco realista
+puesto que utiliza picos de potencia máxima, cuando en realidad, en la
+prueba de la *Endurance* se suele limitar el valor de estos picos con
+tal de extender la autonomía.
+
+Además, existe la norma ***EV4.1.1** The maximum permitted voltage that
+may occur between any two electrical connections is 600 VDC and for
+motor controller/inverters internal low power control signals 630 VDC.*,
+que impone el límite de 600 V para la tensión de bus máxima. Es de
+interés que el inversor esté dimensionado a esta tensión de
+funcionamiento, 600 VDC, para permitir máxima flexibilidad con el diseño
+de la batería, por ejemplo. Al usar la tensión más alta posible, se
+obtiene un beneficio en la reducción de la corriente, que implica menos
+pérdidas en los conductores y permite reducir la sección de cables,
+pletinas, conectores y otros conductores.
+
+Ya que la estrategia de modulación es SVPWM y la tensión máxima es de
+600 V, la tensión alterna fase-neutro de un motor se expresa como:
+
+$V_{ph-n, pico, 600 VDC} = \frac{V_{DC}}{\sqrt{3}} = \frac{600 V}{\sqrt{3}} = 346 V$
+
+$V_{ph-n, RMS, 600 VDC} = \frac{V_{ph-n, pico}}{\sqrt{2}} = \frac{346 V}{\sqrt{2}} = 245 V$
+
+Sin embargo, la batería no estará constantemente a 600 VDC, por lo que
+para poder entregar la potencia de 40 kW pico por inversor en un rango
+de tensiones adecuado se debería calcular la corriente con una tensión
+menor. Se escoge 450 VDC como tensión mínima a partir de la cual se
+puede entregar la potencia máxima de 40 kW por inversor. Entonces, la
+corriente de fase de un motor queda:
+
+$V_{ph-n, pico, 450 VDC} = \frac{V_{DC}}{\sqrt{3}} = \frac{450 V}{\sqrt{3}} = 261 V$
+
+$V_{ph-n, RMS, 450 VDC} = \frac{V_{ph-n, pico}}{\sqrt{2}} = \frac{261 V}{\sqrt{2}} = 184 V$
+
+$I_{ph, RMS, max} = \frac{P_{out, max}}{3\cdot V_{ph-n, RMS, 450 VDC}} = \frac{40 kW}{3\cdot184 V} = 72 A$
+
+$I_{ph, pico, max} = I_{ph, RMS, max}\cdot\sqrt{2} = 72 \cdot\sqrt{2} = 102 A$
+
+De la misma manera que con la potencia, se puede obtener el valor de
+corriente constante a una tensión menor, ya que el resultado será más
+restrictivo:
+
+$I_{ph, RMS, const} = \frac{P_{out, const}}{3\cdot V_{ph-n, RMS, 450 VDC}} = \frac{17.5 kW}{3\cdot184 V} = 32 A$
+
+$I_{ph, pico, const} = I_{ph, RMS, const}\cdot\sqrt{2} = 32 \cdot\sqrt{2} = 45 A$
+
+Iterando el cálculo de potencia, se puede ver que si se dimensiona a
+estas corrientes, las potencias máxima y constante calculadas a 600 VDC
+de uno solo de los dos inversores son considerablemente mayores:
+
+$P_{out, max} = 3\cdot V_{ph-n, RMS, 600 VDC}\cdot I_{ph, RMS, max} = 3\cdot245 V\cdot 72 A = 53 kW$
+
+$P_{out, const} = 3\cdot V_{ph-n, RMS, 600 VDC}\cdot I_{ph, RMS, const} = 3\cdot245 V\cdot 32 A = 23.5 kW$
+
+#### Normativa
+
+La normativa de la Formula Student no impone normativas muy
+restrictivas, ya que la mayoría están enfocadas a la seguridad. Estas
+son las normas que afectarán al diseño del inversor:
+
+-   ***EV2.2.2** Regenerating energy is allowed and unrestricted.* La
+    posibilidad de regenerar energía implica que el inversor debe ser
+    capaz de consignar par en el sentido opuesto a la velocidad de los
+    motores para frenar, lo que tendrá un impacto fundamental en el
+    diseño del control. La topología de VSI es bidireccional en sí
+    misma.
+
+-   ***EV2.2.3** Wheels must not be spun in reverse.* Podría impactar la
+    lógica de control del inversor y en la adquisición de los sensores
+    de posición para evitar la marcha atrás. Se pueden implementar
+    algoritmos de dependencia de dirección para que ambos motores
+    traccionen el vehículo en la misma dirección.
+
+-   ***EV3.1.1** TS enclosures, see EV1.1.2, must consist of either*
+
+    -   a grounded solid layer made of at least 0.5 mm thick
+        electrically conductive material, aluminium or better, having a
+        resistance below 300 m$\Omega$, measured with a current of 1 A,
+        to LVS ground and able to continuously carry at least 10% of the
+        TS accumulator main fuse current rating or
+
+    -   be fully made out of electrically insulating materials having an
+        isolation resistance of at least 2 M$\Omega$, measured with a
+        voltage of 500 V. The enclosure must be rigid and must prevent
+        possible mechanical penetrations. Protruding electrically
+        conductive parts, such as fasteners or connectors, must follow
+        EV3.1.2
+
+    Tendrá efectos en el diseño del empaquetado del convertidor y en la
+    selección de materiales para garantizar la seguridad eléctrica y
+    mecánica del convertidor.
+
+-   ***EV3.2.5** All overcurrent protection devices that are part of the
+    TS must not rely on programmable logic. The overcurrent protection
+    function of motor controllers/inverters for the motor outputs may
+    rely on programmable logic.* Los dispositivos de protección contra
+    sobrecorriente en el sistema de tracción para el motor pueden
+    depender de lógica programable, lo que permite utilizar el sensado
+    de corriente para garantizar esta protección.
+
+-   ***EV4.1.2** All components in the TS must be rated for the maximum
+    TS voltage. The TS area of a PCB, see EV4.3.6, is considered as one
+    component. Every input connected to the TS must be rated to the
+    maximum TS voltage.* Tendrá efectos en la selección de los
+    componentes del circuito de potencia del inversor.
+
+-   ***EV4.1.3** All components must be rated for the maximum possible
+    temperature that may occur during usage.* Impactará en la selección
+    de componentes que puedan manejar las temperaturas esperadas.
+
+-   ***EV4.2.1** TS enclosures, see EV1.1.2, must be labeled with (a)
+    reasonably sized sticker(s) according to "ISO 7010-W012" (triangle
+    with a black lightning bolt on a yellow background). The sticker
+    must also contain the text "High Voltage" if the voltage is more
+    than 60 VDC or 50 VACRMS.* Impacta en los requisitos de señalización
+    y seguridad del empaquetado.
+
+-   ***EV4.3.1** The entire TS and LVS must be galvanically isolated,
+    see EV1.2.1 and IN4.1.1.* Afecta el diseño de la separación y el
+    aislamiento entre ambos sistemas.
+
+-   ***EV4.3.4** Where both TS and LVS are present within an enclosure,
+    they must be separated by barriers made of moisture-resistant
+    insulating materials or maintain the following spacing through the
+    air, or over a surface:* Impacta en el diseño del empaquetado del
+    inversor. Se usarán aislantes como el Nomex en caso de que no se
+    pueda garantizar el espaciado por aire.
+
+    \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*TABLA
+    SPACINGS\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
+
+-   ***EV4.3.6** If TS and LVS are on the same PCB, they must be on
+    separate well-defined areas of the board, meeting the spacing
+    requirements in table 5, each area clearly marked with "TS" or "LV".
+    The outline of the area required for spacing must be marked.
+    "Conformal coating" refers to a coating insulator, solder resist is
+    not a coating.* Tendrá efectos en el diseño de la PCB de potencia.
+
+    \*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*TABLA
+    SPACINGS\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*
+
+-   ***EV4.5.3** The temperature rating for TS wiring, connections, and
+    insulation must be appropriate for the expected surrounding
+    temperatures but at least 85 ◦C.* Influirá en la selección de cables
+    y materiales aislantes.
+
+-   ***EV4.5.4** TS components and containers must be protected from
+    moisture in the form of rain or puddles, see IN9.* Impactará en el
+    diseño de la caja.
+
+-   ***EV4.5.6** All TS wiring must be completed to professional
+    standards with appropriately sized conductors and terminals and with
+    adequate strain relief and protection from loosening due to
+    vibration etc.* Tendrá efectos en el diseño de las conexiones y
+    terminales.
+
+-   ***EV4.5.10** Every TS connector outside of a housing must include a
+    pilot contact/interlock line which is part of the SDC. Housings only
+    used to avoid interlocks are prohibited.* Impactará en el diseño de
+    los conectores y sistemas de interconexión.
+
+-   ***EV4.5.11** All TS connections must be designed so that they use
+    intentional current paths through conductors such as copper or
+    aluminium and must not rely on steel bolts to be the primary
+    conductor.* Tendrá efectos en el diseño de las conexiones y la
+    selección de materiales adecuados.
+
+-   ***EV4.5.12** All TS connections must not include compressible
+    material such as plastic in the stack-up or as a fastener. FR-4 is
+    allowed.* Impactará en el diseño de las conexiones y la selección de
+    materiales adecuados.
+
+-   ***EV4.5.13** TS connectors outside of TS enclosures must be
+    designed in a way, that the TS cannot be activated, see EV4.11, if
+    connected in any way other than the design intent configuration.*
+    Tendrá efectos en el diseño de los conectores y la seguridad.
+
+-   ***EV4.5.14** All electrical connections, including bolts, nuts, and
+    other fasteners, in the high current path of the TS must be secured
+    from unintentional loosening. Fasteners must use positive locking
+    mechanisms, see T10.2, that are suitable for high temperatures, see
+    EV4.5.3.* Impactará en el diseño de los sistemas de fijación y
+    bloqueo, especialmente en las conexiones de potencia.
+
+-   ***EV4.5.16** Soldered connections in the high current path are only
+    allowed if all of the following are true:*
+
+    -   connections on PCBs
+
+    -   the connected devices are not cells or wires
+
+    -   the devices are additionally mechanically secured against
+        loosening
+
+    Tendrá efectos en el diseño de las conexiones y el uso de
+    soldaduras. El uso de sistemas alternativos de conexión en placa
+    como el *press-fit*, facilita el cumplimiento de esta norma.
+
+-   ***EV4.9.1** If a discharge circuit is required to meet EV6.1.5, it
+    must be designed to handle the maximum TS voltage permanently. After
+    three subsequent discharges within 15 s in total, the discharge time
+    specified in EV6.1.5 may be exceeded. Full discharging functionality
+    must be given after a reasonable time with a deactivated discharge
+    circuit.* Se deberá integrar un circuito de descarga en el inversor
+    que cumpla con estos requisitos.
+
+-   ***EV4.9.2** The discharge circuit must be wired in a way that it is
+    always active whenever the SDC is open. Furthermore, the discharge
+    circuit must be fail-safe such that it still discharges the
+    intermediate circuit capacitors if the HVD has been opened or the TS
+    accumulator is disconnected.* Tendrá efectos en la implementación
+    del circuito de descarga.
+
+-   ***EV2.2.1** EV4.10.2 The TSAL itself must have a red light,
+    flashing continuously with a frequency between 2 Hz and 5 Hz and a
+    duty cycle of 50%, active if and only if the LVS is active and the
+    voltage across any DC-link capacitor exceeds*
+
+    -   60 VDC or 50 VACRMS
+
+    -   Half the nominal TS voltage
+
+    whichever is lower Se deberá implementar esta detección.
+
+-   ***EV4.10.4** The mentioned voltage detection must be performed
+    inside the respective TS enclosure.* Obliga a situar la detección de
+    alta tensión en el propio *DC-link*.
+
+Estas restricciones no solo definen los límites de diseño del inversor,
+sino que también influyen en la selección de componentes y la estrategia
+de control.
+
+#### Resumen de Requisitos de *Hardware*
+
+Con toda la información que se ha recopilado se pueden listar los
+requisitos más importantes del convertidor:
+
+-   **Topología del convertidor:** VSI doble.
+
+-   **Potencia pico:** 80 kW ($2\times40$ kW).
+
+-   **Potencia constante:** 35 kW ($2\times17.5$ kW).
+
+-   **Tensión DC máxima:** 600 V.
+
+-   **Tensión fase-neutro sintetizada máxima:** 245 VRMS (SVPWM).
+
+-   **Corriente de fase máxima:** 80 A,RMS.
+
+-   **Aislamiento galvánico entre TS y LVS**.
+
+-   **Detección de tensión**.
+
+-   **Circuito de descarga integrado**.
+
+#### Requisitos Adicionales
+
+Además de las restricciones normativas, los requisitos del inversor
+también deben tener en cuenta las demandas específicas del sistema de
+tracción. Entre estos requisitos se encuentran:
+
+-   **Densidad de Potencia:** El inversor debe ser capaz de proporcionar
+    una alta densidad de potencia para facilitar la integración en el
+    vehículo.
+
+-   **Eficiencia:** Se busca una eficiencia óptima para maximizar la
+    autonomía del monoplaza y llevar el máximo de energía de la batería
+    a los neumáticos.
+
+-   **Fiabilidad:** Dado el entorno de competición, el inversor debe ser
+    altamente confiable y capaz de operar en las condiciones de una
+    competición, como temperaturas ambientales y humedades altas.
+
+-   **Flexibilidad:** El diseño del inversor debe ser lo suficientemente
+    flexible para adaptarse a posibles cambios en el sistema de tracción
+    y comunicación con el vehículo.
+
+-   **Facilidad de mantenimiento:** Consideraciones para facilitar el
+    mantenimiento y la reparación en caso de fallos durante la
+    competición.
+
+#### Boceto del empaquetado
+
+Antes de entrar en el diseño detallado del convertidor, se realizaron
+algunos bocetos preliminares para visualizar la disposición de los
+componentes y planificar la distribución espacial. Estos bocetos
+iniciales sirven como punto de partida para el diseño final del
+empaquetado del inversor.
+
+<figure>
+<img src="fig/boceto1.jpg" />
+<img src="fig/boceto2.jpg" />
+<figcaption>Bocetos preliminares del empaquetado del
+inversor.</figcaption>
+</figure>
+
+En estos dos primeros conceptos se explora el uso de una sola
+*coldplate* para refrigerar ambos semiconductores. Adicionalmente se
+propone refrigerar el DC-link, aunque posteriormente se encuentra que no
+es necesario. Se ha optado por una configuración que separa claramente
+los módulos de potencia de la placa de control, facilitando así el
+mantenimiento y la disipación de calor.
+
+<figure>
+<img src="fig/boceto3.png" />
+<img src="fig/boceto4.png" />
+<figcaption>Evolución de los bocetos del empaquetado del
+inversor.</figcaption>
+</figure>
+
+En los bocetos posteriores, se ha refinado la disposición de los
+componentes para mejorar la accesibilidad y la eficiencia de
+refrigeración. La disposición de los conectores y la distribución de los
+conductores también se ha ajustado para optimizar la densidad de
+potencia y la eficiencia del diseño. Estos cambios reflejan un enfoque
+hacia un empaquetado más eficiente y funcional del inversor. De todas
+maneras, todavía presentan muchas complicaciones en el ensamblaje y
+fabricación de algunos elementos como la *coldplate*.
+
+Estos bocetos iniciales proporcionan una idea visual de cómo se podría
+organizar el empaquetado del inversor. A medida que avanza el diseño, se
+realizarán ajustes a la vez que se encuentren limitaciones con los
+componentes específicos seleccionados y se hagan consideraciones
+eléctricas y térmicas que en este punto no se han tenido.
+
+### Topología y concepto
+
+Con el fin de producir las tensiones trifásicas que calcula el control
+para los dos motores se implementa un ondulador trifásico fuente de
+voltaje doble (*dual VSI*). Poniendo el foco en uno solo de los
+convertidores, existen varias topologías que permiten hacer un ondulador
+trifásico, pero la más utilizada es el VSI de 2 niveles, formado por
+tres ramas de medio puente. Otras topologías de más niveles logran
+sintetizar las tensiones con menos distorsión armónica, pero dado que el
+motor eléctrico es una carga inductiva, y que el control está basado en
+consignas de corriente, la distorsión armónica del convertidor tiene un
+impacto muy poco significativo en el rendimiento global. De esta manera,
+se justifica la implementación del VSI dual.
+
+<figure>
+<div class="circuitikz">
+<p>(0,0) node[nigfete,anchor=D,bodydiode] (M1) ; (2,0)
+node[nigfete,anchor=D,bodydiode] (M2) ; (4,0)
+node[nigfete,anchor=D,bodydiode] (M3) ;</p>
+<p>(0,-2) node[nigfete,anchor=D,bodydiode] (M4) ; (2,-2)
+node[nigfete,anchor=D,bodydiode] (M5) ; (4,-2)
+node[nigfete,anchor=D,bodydiode] (M6) ;</p>
+<p>(M1.S) – (M4.D); (M2.S) – (M5.D); (M3.S) – (M6.D); (M1.D) – (M2.D) –
+(M3.D); (M4.S) – (M5.S) – (M6.S);</p>
+<p>(M1.D) |- ++(-4,0) to[battery, l=<span
+class="math inline"><em>V</em><sub>DC</sub></span>] ++(0,-3.5) |-
+(M4.S); (M1.D) |- ++(-1.5,0) to[capacitor] ++(0,-3.5) |- (M4.S);</p>
+<p>(M3.S) |- ++(2,-0.5) node[right, font=] <span>C</span>; (M2.S) |-
+++(4,-0.25) node[right, font=] <span>B</span>; (M1.S) |- ++(6,0)
+node[right, font=] <span>A</span>;</p>
+</div>
+<figcaption>VSI con MOSFETs.</figcaption>
+</figure>
+
+Ya que el convertidor implementa código propio, se decide implementar
+dos VSI en el mismo convertidor, de modo que se opta por unificar
+algunos elementos de ambos como la refrigeración con el fin de optimizar
+el peso y el espacio. Esta decisión evita duplicados de medidas,
+componentes y software, sin embargo, conlleva otros retos, como por
+ejemplo, que el microcontrolador deberá ser capaz de ejecutar los dos
+lazos de control al mismo tiempo.
+
+Para adquirir las variables necesarias para el control y la interfaz con
+el vehículo y sus periféricos, se requieren los submódulos que se
+presentan en este diagrama de bloques.
+
+![Diagrama de bloques del sistema
+completo.](fig/Inverter_HW){width="70%"}
+
+El convertidor se divide en 3 PCBs, *Inverter Power*, que se instala por
+duplicado (una por motor), e *Inverter Control*. Como su nombre indica,
+*Inverter Power* alojará todos los componentes de potencia, incluyendo
+los *gate drivers*, los sensores de corriente, los semiconductores, los
+DC-links y los conectores de potencia. Además, en esta placa se puede
+encontrar el sensado de la tensión de los buses, los circuitos de
+descarga, y la detección de alta tensión para la *TSAL*. El sensado de
+tensión sería el único subcircuito repetido, pero esto solamente aporta
+redundancia y tolerancia al fallo.
+
+Por su parte, *Inverter Control* contiene el microcontrolador de la
+familia STM32F7 para consignar la conmutación a los *gate drivers*, así
+como para realizar las lecturas de corriente, tensión y temperatura, las
+interfaces con los sensores de posición de los motores o los protocolos
+comunicación CAN y USB.
+
+El montaje de estas placas se realiza de forma compacta y eficiente, de
+manera que cabe una *coldplate* entre medias de las dos de potencia para
+refrigerar los semiconductores de ambos inversores. Se encajan de manera
+que la placa de control se puede conectar a las placas de potencia
+mediante conectores placa a placa. Las conexiones de potencia facilitan
+la integración con el cableado del monoplaza debido a su
+posicionamiento.
+
+### Semiconductores
+
+#### Tecnología de Semiconductores
+
+La decisión de emplear MOSFETs de carburo de silicio (SiC) como
+interruptores se fundamenta en consideraciones específicas de la
+aplicación y en los requisitos de la competición. En un entorno donde la
+reducción de peso y volumen es crucial, el SiC emerge como una opción
+destacada frente a alternativas como el IGBT de silicio, el FET de GaN o
+el MOSFET de silicio. Aunque que el precio no es una restricción
+principal en este contexto, el atractivo del proyecto ha logrado captar
+la atención de empresas que han proporcionado muestras de
+semiconductores para el desarrollo del convertidor.
+
+Las ventajas inherentes del SiC, como su rendimiento superior o su
+resistencia a temperaturas más altas, permiten un diseño más compacto y
+robusto del inversor de tracción. Estas características son esenciales
+para cumplir con los requisitos de un monoplaza de competición, donde
+lograr altas densidades de potencia es muy beneficioso para la
+integración del resto de componentes del vehículo y aligeramiento del
+mismo.
+
+#### Módulos de Potencia
+
+En el diseño del inversor de tracción, se optó por módulos *half-bridge*
+debido a su idoneidad para el rango de potencias y tensiones del
+convertidor. Dos modelos de semiconductores se consideraron para su
+integración: el DFS05HF12EYR1 de Leapers Semiconductor y el CAB016M12FM3
+de Wolfspeed.
+
+Ambos modelos cumplen estrictamente con los requisitos de la aplicación,
+con un voltaje de ruptura ($V_{DS,breakdown}$) de 1200V y una corriente
+máxima ($I_{DS,max}$) que excede los 80 ARMS. La elección de dos modelos
+distintos se basa en la intención de realizar pruebas comparativas para
+verificar las diferencias entre ambos.
+
+El DFS05HF12EYR1 ofrece especificaciones muy buenas en su datasheet,
+aunque Leapers Semiconductors no lleva muchos años en la industria y no
+han logrado crear la confianza que otras empresas han conseguido con su
+experiencia. Por otro lado, el CAB016M12FM3, de la reconocida marca
+Wolfspeed (antiguamente CREE), aporta la confiabilidad asociada a una
+empresa con amplia experiencia en el campo.
+
+Según sus respectivos datasheets, ambos modelos permiten alcanzar sin
+mucho esfuerzo una frecuencia de conmutación de 50 kHz, lo que
+contribuye significativamente a la reducción del tamaño del bus de
+continua y optimiza el empaquetado del inversor. La placa de potencia se
+diseñará para permitir la prueba de ambos modelos, ya que comparten
+*footprint*, facilitando la adaptabilidad y la evaluación comparativa.
+
+A continuación se muestra una tabla comparativa con los detalles de cada
+semiconductor:
+
+  **Parámetro**                     **DFS05HF12EYR1**                      **CAB016M12FM3**
+  --------------------------------- -------------------------------------- ---------------------------------------
+  $V_{DS,\text{breakdown}}$ \[V\]   1200                                   1200
+  $R_{on}$ \[$m \Omega$\]           5.5 - 13                               16.0 - 28.8
+  $V_{f,D}$ \[V\]                   3.3 - 4                                4.9 - 5.5
+  $T_{rr}$ \[ns\]                   41.5 - 45                              20.0
+  $Q_{rr}$ \[$\mu C$\]              2.19 - 3.94                            1.30
+  $R_{th,jc}$ \[K/W\]               0.12 - 0.15                            0.543
+  $Q_{G}$ \[$nC$\]                  520                                    236
+  $C_{in}$ \[nF\]                   14.5                                   6.6
+  $R_{G,\text{int}}$ \[$\Omega$\]   1.9                                    2.4
+  $V_{GS,\text{th}}$ \[V\]          2.8 - 4.8                              1.8 - 3.6
+  $I_{DS,\text{max}}$ \[A\]         150                                    89
+                                    ![image](fig/DFS05.png){width="20%"}   ![image](fig/CAB016.png){width="20%"}
+
+  : Comparación de parámetros entre DFS05HF12EYR1 y CAB016M12FM3.
+
+#### Análisis de Pérdidas
+
+Para obtener una primera cota de las pérdidas de los semiconductores, se
+puede hacer un estudio analítico de la conmutación y conducción del
+MOSFET y del diodo.
+
+**Pérdidas de conducción**
+
+Las pérdidas de conducción tienen su origen en la resistencia entre
+drenador y fuente cuando el MOSFET está en estado de conducción. Según
+la ley de Ohm y la definición de potencia:
+
+$$P_{\text{cond},MOSFET} = I_{DS}^2\cdot R_{DS}$$
+
+Sin embargo, esta expresión se corresponde las pérdidas instantáneas y
+no es útil a la hora de dimensionar el convertidor. Para ello son
+necesarias las pérdidas promediadas, pero tienen una expresión analítica
+muy compleja, ya que dependen de la estrategia de modulación, el índice
+de modulación instantáneo, el factor de potencia instantáneo, etc. Para
+el inversor se utiliza SVPWM, pero el cálculo de pérdidas tiene
+demasiados parámetros instantáneos. Muchas referencias asemejan las
+pérdidas en SVPWM a las de una modulación PWM sinusoidal (SPWM), con lo
+que las pérdidas se simplifican y no dependen del desfase entre tensión
+y corriente $\phi$:
+
+$$P_{\text{cond,MOSFET}} \approx I_{\text{RMS}} V_{Q0} \left(\frac{1}{\pi\sqrt{2}} + \frac{m PF}{2\sqrt{8}}\right) + I_{\text{RMS}}^2 R_Q \left(\frac{1}{4} + \frac{2m}{3\pi PF}\right)$$
+$$P_{\text{cond},D} \approx I_{\text{RMS}} V_{D0} \left(\frac{1}{\pi\sqrt{2}} - \frac{m PF}{2\sqrt{8}}\right) + I_{\text{RMS}}^2 R_D \left(\frac{1}{4} - \frac{2m}{3\pi PF}\right)$$
+
+Como se puede apreciar, aunque son más compactas que otras en la
+bibliografía, estas expresiones son difíciles de abordar, puesto que
+casi todos los parámetros son instantáneos. Por ello, se ha usado PLECS
+para estimar las pérdidas de conducción debido a que facilita la
+simulación detallada de los semiconductores y permite obtener las
+pérdidas de forma diseccionada por cada dispositivo y tipo de pérdida.
+PLECS utiliza modelos detallados de los dispositivos, considerando sus
+características de conmutación y conducción reales.
+
+Con los parámetros de estos modelos, PLECS calcula las pérdidas de
+conmutación y conducción de manera precisa. Sin embargo, como no tiene
+en cuenta el circuito completo de los *gate drivers*, no se pueden tomar
+directamente las pérdidas de conmutación. Por ello, se toman como
+válidas solamente las pérdidas de conducción en PLECS. Se usa un modelo
+de MOSFET de Wolfspeed proporcionado directamente por el fabricante.
+Este modelo cuenta con una parametrización de las pérdidas y los efectos
+térmicos mucho más detallada que la que se puede obtener a partir de la
+hoja de datos. El fabricante utiliza tablas de búsqueda en función de la
+tensión, corriente y temperatura, e incorpora una relación matemática
+con las resistencias de puerta. Lamentablemente, Leapers no ofrece esta
+parametrización con sus semiconductores, por lo que el análisis en PLECS
+se realiza únicamente con el modelo de Wolfspeed, siendo este el más
+restrictivo en cuanto a las pérdidas de conducción.
+
+Para sacarle el máximo partido, se ha obtenido un perfil de pérdidas a
+máxima potencia para el inversor en diferentes zonas de control del
+PMSM, que se puede observar a continuación.
+
+![Descomposición de las pérdidas de los semiconductores de una
+simulación en PLECS.](fig/PLECS-invLosses){width="90%"}
+
+Se puede ver como las pérdidas de conducción son más significativas que
+las de conmutación, y varían significativamente. Las zonas de par
+constante (de 1,05 s a 1,4 s por ejemplo), muestran unas pérdidas casi
+constantes con la corriente, pero crecen debido a la temperatura. Se
+anota para una comparación posterior que las pérdidas de conmutación de
+los MOSFETs están entre 150 y 200 W. Al entrar en la zona de límite de
+tensión (de 1,4 s a 1,45 s), se observa un pico que se corresponde con
+la zona de potencia constante, que en esta simulación es la potencia
+máxima. Para obtener un valor constante de pérdidas con el que diseñar
+la refrigeración, se parte de este valor de pico (450 W aproximadamente)
+y se trata de la misma manera que la relación de potencia media respecto
+a la potencia pico calculada en la sección de requisitos.
+
+$$\frac{P_{RMS}}{P_{pico}} = \frac{40 kW}{80 kW} = 0.5$$
+
+Con este razonamiento, se da un valor de pérdidas de conducción promedio
+del inversor de $450 \text{W} \cdot 0.5 = 225$ W. Como hay dos
+inversores anclados a la misma *coldplate*, las pérdidas de conducción
+que debe disipar es de $225 \text{W} \cdot 2 = 450$ W. Sin embargo, se
+da un cierto factor de seguridad y se redondea el número a $700$ kW para
+el diseño de la *coldplate*.
+
+**Pérdidas de conmutación** AAAAAAAAAAAAAAAAAAAAA
+
+#### Sistema de Refrigeración
+
+Como es de esperar, la elección del sistema de refrigeración para los
+semiconductores se ha dirigido hacia una *coldplate* de agua. Esta
+elección se fundamenta en la necesidad de mantener una interfaz de
+temperatura fija para los semiconductores, lo que simplifica el diseño
+del sistema. La experiencia previa del equipo en sistemas de
+refrigeración por agua también influyó en esta decisión, proporcionando
+un marco confiable para la implementación.
+
+A pesar de que los semiconductores de carburo de silicio (SiC) tienen
+una temperatura máxima de unión ($T_{j(max)}$) notablemente alta, se
+establece como objetivo mantener el delta de temperatura ($\Delta T$)
+por debajo de 30 ºC. Este enfoque busca garantizar una operación óptima
+y una vida útil prolongada de los semiconductores, además de mitigar los
+posibles efectos negativos derivados del calor.
+
+### *Gate drivers*
+
+### Bus de condensadores
+
+Justificacion de su existencia
+
+cálculo de Irms y Vrip
+
+Selección
+
+### Conductores
+
+Pletinas
+
+Cables
+
+Conectores
+
+Análisis de parasitos (Lcable), etc.
+
+### PCB de potencia
+
+explicacion del concepto y de la(s) PCB
+
+justificacion de conectores / interfaces
+
+justificacion numero de capas, etc.
+
+### PCB de control
+
+explicacion del concepto y de la(s) PCB
+
+justificacion de conectores / interfaces
+
+justificacion numero de capas, etc.
+
+## *Software*
+
+### Concepto
+
+Diagrama de bloques de software, justificado (ojo, detallar el dual)
+
+Abstraccion ECU, estandarizacion, RTOS
+
+Shield con seleccion de microcontrolador
+
+### Retos
+
+velocidad MCU
+
+sincronizacion de ambos inversores
+
+mensajes con el coche
+
+### Tareas
+
+Init
+
+ADCs
+
+Comunicaciones
+
+PWMs
+
+Flash o EEPROM
+
+Seguridad
+
+### Interfaz de usuario
+
+justificar ausencia de UI integrada
+
+Interfaz de HW
+
+PlotJuggler
+
+Debugger
+
+Actualizacion de parametros por CAN
+
+## Validación
+
+xd
