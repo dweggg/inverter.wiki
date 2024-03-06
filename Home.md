@@ -1,8 +1,8 @@
 # Home
 
-Welcome to the wiki!
+Bienvenido/a a la Wiki del Inversor!
 
-## Table of Contents
+## Índice
 
 - [Modelo trifásico del PMSM](../Inverter.wiki/0.0 Modelo trifásico del PMSM.md)
 - [Representación en el espacio vectorial](../Inverter.wiki/0.1 Representación en el espacio vectorial.md)
