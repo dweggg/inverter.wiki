@@ -1,7 +1,6 @@
 <div align="center" style="background-color:#1a1a1a;padding:20px;">
-  <img src="https://ibb.co/8mbx41p" width="200" alt="e-Tech Racing Logo">
+<a href="https://ibb.co/8mbx41p"><img src="https://i.ibb.co/mR0yFfw/logo-daurat-10-anys.png" alt="logo-daurat-10-anys" width=200 border="0"></a>
 </div>
-
 <div align="center" style="background-color:#1a1a1a;padding:20px;">
   
 ### <span style="color:#FFFFFF;">🏎️ [e-Tech Racing's GitHub](https://github.com/eTechRacing) &nbsp; 🚀 [Visit Our Website](https://www.e-techracing.es)</span>
