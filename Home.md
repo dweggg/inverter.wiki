@@ -4,52 +4,29 @@ Bienvenido/a a la Wiki del Inversor!
 
 ## Índice
 
-- [[Figure 1]](fig/figure_0.png)
-- [[Figure 2]](fig/figure_1.png)
-- [[Figure 3]](fig/figure_2.png)
-- [[Figure 4]](fig/figure_3.png)
-- [[Figure 5]](fig/figure_4.png)
-- [[Figure 6]](fig/figure_5.png)
-- [[Figure 7]](fig/figure_6.png)
-- [[Figure 8]](fig/figure_7.png)
-- [[Figure 9]](fig/figure_8.png)
-- [[Figure 10]](fig/figure_9.png)
-- [[Figure 11]](fig/figure_10.png)
-- [[Figure 12]](fig/figure_11.png)
-- [[Figure 13]](fig/figure_12.png)
-- [[Figure 14]](fig/figure_13.png)
-- [[Figure 15]](fig/figure_14.png)
-- [[Figure 16]](fig/figure_15.png)
-- [[Figure 17]](fig/figure_16.png)
-- [[Figure 18]](fig/figure_17.png)
-- [[Figure 19]](fig/figure_18.png)
-- [[Figure 20]](fig/figure_19.png)
-- [[Figure 21]](fig/figure_20.png)
-- [[Figure 22]](fig/figure_21.png)
-- [[Figure 23]](fig/figure_22.png)
-- [[Figure 24]](fig/figure_23.png)
-- [[Figure 25]](fig/figure_24.png)
-- [[Figure 26]](fig/figure_25.png)
-- [[Figure 27]](fig/figure_26.png)
-- [[Figure 28]](fig/figure_27.png)
-- [[Figure 29]](fig/figure_28.png)
-- [[Figure 30]](fig/figure_29.png)
-- [[Figure 31]](fig/figure_30.png)
-- [[Figure 32]](fig/figure_31.png)
-- [[Figure 33]](fig/figure_32.png)
-- [[Figure 34]](fig/figure_33.png)
-- [[Figure 35]](fig/figure_34.png)
-- [[Figure 36]](fig/figure_35.png)
-- [[Figure 37]](fig/figure_36.png)
-- [[Figure 38]](fig/figure_37.png)
-- [[Figure 39]](fig/figure_38.png)
-- [[Figure 40]](fig/figure_39.png)
-- [[Figure 41]](fig/figure_40.png)
-- [[Figure 42]](fig/figure_41.png)
-- [[Figure 43]](fig/figure_42.png)
-- [[Figure 44]](fig/figure_43.png)
-- [[Figure 45]](fig/figure_44.png)
-- [[Figure 46]](fig/figure_45.png)
-- [[Figure 47]](fig/figure_46.png)
-- [[Figure 48]](fig/figure_47.png)
-- [[Figure 49]](fig/figure_48.png)
+## 0. Estudio del modelo matemático del PMSM
+- [[Modelo trifásico del PMSM|0.0 Modelo trifásico del PMSM]]
+- [[Representación en el espacio vectorial|0.1 Representación en el espacio vectorial]]
+- [[Transformadas|0.2 Transformadas]]
+- [[Modelo del PMSM con marco de referencia rotatorio|0.3 Modelo del PMSM con marco de referencia rotatorio]]
+- [[Curvas características del PMSM|0.4 Curvas características del PMSM]]
+## 1. Control del PMSM en el espacio d-q
+- [[Trayectorias de control|1.0 Trayectorias de control]]
+- [[Diseño y simulación del control|1.1 Diseño y simulación del control]]
+## 2. Hardware
+- [[Requisitos y pre-concepto|2.0 Requisitos y pre-concepto]]
+- [[Topología y concepto|2.1 Topología y concepto]]
+- [[Semiconductores|2.2 Semiconductores]]
+- [[Sistema de Refrigeración|2.3 Sistema de Refrigeración]]
+- [[Gate drivers|2.4 Gate drivers]]
+- [[Bus de condensadores|2.5 Bus de condensadores]]
+- [[Conductores|2.6 Conductores]]
+- [[Sensor de posición|2.7 Sensor de posición]]
+- [[PCB de potencia|2.8 PCB de potencia]]
+- [[PCB de control|2.9 PCB de control]]
+## 3. Software
+- [[Concepto|3.0 Concepto]]
+- [[Retos|3.1 Retos]]
+- [[Tareas|3.2 Tareas]]
+- [[Interfaz de usuario|3.3 Interfaz de usuario]]
+## 4. Validación
