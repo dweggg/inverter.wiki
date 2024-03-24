@@ -20,8 +20,9 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Gate drivers|2.3 Gate drivers]]
 - [[Bus de condensadores|2.4 Bus de condensadores]]
 - [[Conductores|2.5 Conductores]]
-- [[PCB de potencia|2.6 PCB de potencia]]
-- [[PCB de control|2.7 PCB de control]]
+- [[Sensor de posición|2.6 Sensor de posición]]
+- [[PCB de potencia|2.7 PCB de potencia]]
+- [[PCB de control|2.8 PCB de control]]
 ## 3. Software
 - [[Concepto|3.0 Concepto]]
 - [[Retos|3.1 Retos]]
