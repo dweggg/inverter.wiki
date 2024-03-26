@@ -4,11 +4,11 @@ Bienvenido/a a la Wiki del Inversor!
 
 ## Índice
 
-## 0. Estudio del modelo matemático del PMSM
-- [[Modelo trifásico del PMSM|0.0 Modelo trifásico del PMSM]]
+## 0. Modelo matemático del PMSM
+- [[Marco de referencia estático|0.0 Marco de referencia estático]]
 - [[Representación en el espacio vectorial|0.1 Representación en el espacio vectorial]]
 - [[Transformadas|0.2 Transformadas]]
-- [[Modelo del PMSM con marco de referencia rotatorio|0.3 Modelo del PMSM con marco de referencia rotatorio]]
+- [[Marco de referencia rotatorio|0.3 Marco de referencia rotatorio]]
 - [[Curvas características del PMSM|0.4 Curvas características del PMSM]]
 ## 1. Control del PMSM en el espacio d-q
 - [[Trayectorias de control|1.0 Trayectorias de control]]
