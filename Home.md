@@ -22,8 +22,9 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Bus de Condensadores|2.5 Bus de Condensadores]]
 - [[Conductores|2.6 Conductores]]
 - [[Sensor de posición|2.7 Sensor de posición]]
-- [[PCB de potencia|2.8 PCB de potencia]]
-- [[PCB de control|2.9 PCB de control]]
+- [[Microcontrolador|2.8 Microcontrolador]]
+- [[PCB de potencia|2.9 PCB de potencia]]
+- [[PCB de control|2.10 PCB de control]]
 ## 3. Software
 - [[Concepto|3.0 Concepto]]
 - [[Retos|3.1 Retos]]
