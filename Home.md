@@ -19,7 +19,7 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Semiconductores|2.2 Semiconductores]]
 - [[Sistema de Refrigeración|2.3 Sistema de Refrigeración]]
 - [[Gate drivers|2.4 Gate drivers]]
-- [[Bus de condensadores|2.5 Bus de condensadores]]
+- [[Bus de Condensadores|2.5 Bus de Condensadores]]
 - [[Conductores|2.6 Conductores]]
 - [[Sensor de posición|2.7 Sensor de posición]]
 - [[PCB de potencia|2.8 PCB de potencia]]
