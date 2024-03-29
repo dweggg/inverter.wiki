@@ -20,14 +20,13 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Sistema de Refrigeración|03.04 Sistema de Refrigeración]]
 - [[Gate drivers|03.05 Gate drivers]]
 - [[Bus de Condensadores|03.06 Bus de Condensadores]]
-- [[Conductores|03.07 Conductores]]
+- [[Conectores de Potencia|03.07 Conectores de Potencia]]
 - [[Sensor de posición|03.08 Sensor de posición]]
 - [[Microcontrolador|03.09 Microcontrolador]]
 - [[PCB de potencia|03.10 PCB de potencia]]
 - [[PCB de control|03.11 PCB de control]]
 ## 04. Software
 - [[Concepto|04.01 Concepto]]
-- [[Retos|04.02 Retos]]
-- [[Tareas|04.03 Tareas]]
-- [[Interfaz de usuario|04.04 Interfaz de usuario]]
+- [[Tareas|04.02 Tareas]]
+- [[Interfaz de usuario|04.03 Interfaz de usuario]]
 ## 05. Validación
