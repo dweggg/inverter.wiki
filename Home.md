@@ -24,8 +24,7 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Sensor de posición|03.08 Sensor de posición]]
 - [[Microcontrolador|03.09 Microcontrolador]]
 - [[PCB de potencia|03.10 PCB de potencia]]
-- [[Medida de Tensión|03.11 Medida de Tensión]]
-- [[PCB de control|03.12 PCB de control]]
+- [[PCB de control|03.11 PCB de control]]
 ## 04. Software
 - [[Concepto|04.01 Concepto]]
 - [[Tareas|04.02 Tareas]]
