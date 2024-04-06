@@ -29,4 +29,3 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Concepto|04.01 Concepto]]
 - [[Tareas|04.02 Tareas]]
 - [[Interfaz de usuario|04.03 Interfaz de usuario]]
-## 05. Validación
