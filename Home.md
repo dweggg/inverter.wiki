@@ -21,7 +21,7 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Gate drivers|03.05 Gate drivers]]
 - [[Bus de Condensadores|03.06 Bus de Condensadores]]
 - [[Conectores de Potencia|03.07 Conectores de Potencia]]
-- [[Sensor de posición|03.08 Sensor de posición]]
+- [[Elección del Sensor de Posición|03.08 Elección del Sensor de Posición]]
 - [[Microcontrolador|03.09 Microcontrolador]]
 - [[PCB de potencia|03.10 PCB de potencia]]
 - [[PCB de control|03.11 PCB de control]]
