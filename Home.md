@@ -26,3 +26,7 @@ Bienvenido/a a la Wiki del Inversor!
 - [[PCB de potencia|03.10 PCB de potencia]]
 - [[PCB de control|03.11 PCB de control]]
 ## 04. Firmware
+- [[Desarrollo del firmware|04.01 Desarrollo del firmware]]
+- [[Arquitectura del firmware|04.02 Arquitectura del firmware]]
+- [[Implementación del firmware|04.03 Implementación del firmware]]
+- [[Documentación del firmware|04.04 Documentación del firmware]]
