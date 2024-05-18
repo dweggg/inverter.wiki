@@ -29,4 +29,3 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Desarrollo del firmware|04.01 Desarrollo del firmware]]
 - [[Arquitectura del firmware|04.02 Arquitectura del firmware]]
 - [[Implementación del firmware|04.03 Implementación del firmware]]
-- [[Documentación del firmware|04.04 Documentación del firmware]]
