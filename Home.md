@@ -25,6 +25,7 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Microcontrolador|03.09 Microcontrolador]]
 - [[PCB de potencia|03.10 PCB de potencia]]
 - [[PCB de control|03.11 PCB de control]]
+- [[Ensamblaje del convertidor|03.12 Ensamblaje del convertidor]]
 ## 04. Firmware
 - [[Desarrollo del firmware|04.01 Desarrollo del firmware]]
 - [[Arquitectura del firmware|04.02 Arquitectura del firmware]]
