@@ -10,7 +10,7 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Transformadas|01.03 Transformadas]]
 - [[Marco de referencia rotatorio|01.04 Marco de referencia rotatorio]]
 - [[Curvas características del PMSM|01.05 Curvas características del PMSM]]
-## 02. Control del PMSM en el espacio d-q
+## 02. Control del PMSM en el espacio $d-q$
 - [[Trayectorias de control|02.01 Trayectorias de control]]
 - [[Diseño y simulación del control|02.02 Diseño y simulación del control]]
 ## 03. Hardware
