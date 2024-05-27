@@ -23,9 +23,10 @@ Bienvenido/a a la Wiki del Inversor!
 - [[Conectores de potencia|03.07 Conectores de potencia]]
 - [[Sensor de posición|03.08 Sensor de posición]]
 - [[Microcontrolador|03.09 Microcontrolador]]
-- [[PCB de potencia|03.10 PCB de potencia]]
-- [[PCB de control|03.11 PCB de control]]
-- [[Ensamblaje del convertidor|03.12 Ensamblaje del convertidor]]
+- [[Software|03.10 Software]]
+- [[PCB de potencia|03.11 PCB de potencia]]
+- [[PCB de control|03.12 PCB de control]]
+- [[Ensamblaje del convertidor|03.13 Ensamblaje del convertidor]]
 ## 04. Firmware
 - [[Desarrollo del firmware|04.01 Desarrollo del firmware]]
 - [[Arquitectura del firmware|04.02 Arquitectura del firmware]]
